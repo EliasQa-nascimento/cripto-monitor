@@ -17,7 +17,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 |---|---|---|---|---|
 | 1 | Confirmar a 10ª moeda com o Carlos (HYPE já confirmada em 22/11/2026) | Lista certa | P | Alta |
 | 2 | Cadastrar o endereço publicado no Supabase (Authentication → URL Configuration → Site URL) | Necessário para e-mails de "esqueci a senha" (melhoria 3) | P | Média |
-| 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
+| 3 | "Esqueci minha senha" na tela de login (a troca com login já existe em "Minha conta", desde 22/11/2026). Precisa de SMTP próprio (ex.: Resend): o e-mail grátis do Supabase só envia para membros da equipe do projeto | Não depender do Elias quando alguém esquecer a senha | M | Média |
 | 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
 | 5 | Gráfico com o histórico das 9h (`cotacoes_diarias`) | Ver a evolução de cada moeda | M | Baixa |
 | 7 | Mostrar o nome de quem cadastrou (hoje aparece "outro usuário": o RLS de `perfis` só deixa ler o próprio) | Mais claro | P | Baixa |

@@ -26,7 +26,7 @@ O endereço do app é **https://cripto-monitor-eta.vercel.app**. Ele abre no cel
 
 ![Tela de login](imagens/login.png)
 
-Não existe "criar conta": as duas contas já foram criadas pelo Elias. Se você esqueceu a senha, fale com o Elias (veja "Problemas e soluções").
+Não existe "criar conta": as duas contas já foram criadas pelo Elias. Depois de entrar pela primeira vez, **troque a senha** em "Minha conta" (veja "Trocar a senha"). Se esquecer a senha, fale com o Elias (veja "Problemas e soluções").
 
 ## Painel de cotações
 
@@ -127,6 +127,14 @@ Quando o preço passar do valor, chega uma mensagem no Telegram, e o alerta vai 
 - Todo dia às 9h chega o **resumo**, com as 3 maiores altas e as 3 maiores quedas de 24h. Para desligar, toque em **🔔 Resumo das 9h** na página de alertas.
 - Cada um vê e recebe só os próprios alertas.
 
+## Trocar a senha (Minha conta)
+
+1. Toque no seu nome (**Olá, …**), no canto de cima.
+2. Digite a **senha atual**, a **nova senha** e repita a nova.
+3. Toque em **Trocar senha**. Aparece "✅ Senha trocada".
+
+A nova senha precisa ter pelo menos 8 caracteres, com letras e números. Ela é só sua: o outro usuário não vê, e o Elias também não, nem no painel do Supabase. **No primeiro acesso, troque a senha que o Elias te passou.**
+
 ## Sair
 
 Toque em **Sair**, no canto de cima. Você volta para a tela de login.
@@ -164,7 +172,7 @@ Sim. Abra https://cripto-monitor-eta.vercel.app no navegador do celular: a tela 
 | O lucro aparece como "sem cotação" | A Binance não respondeu agora. Recarregue a página em instantes. |
 | "Ainda não achei sua mensagem" ao conectar o Telegram | Abra o link pelo botão **Abrir o bot**, toque em **Começar** no Telegram e só depois em **Já mandei**. |
 | O alerta disparou, mas não chegou mensagem | Confira se o Telegram aparece como "✅ Conectado" na página de alertas. |
-| Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
+| Esqueci a senha | Peça ao Elias: ele define uma senha provisória no painel do Supabase (Authentication → Users). Depois, entre e troque em "Minha conta". |
 | "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
 | "⚠️ Dados podem estar desatualizados" | A Binance não respondeu, e o app mostra os últimos preços que guardou, com o horário deles. Toque em **Atualizar agora** daqui a pouco. |
 | A página não abre | Confira a internet e se o endereço é exatamente `cripto-monitor-eta.vercel.app`. Se continuar, avise o Elias. |
