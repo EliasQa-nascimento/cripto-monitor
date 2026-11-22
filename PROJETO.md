@@ -1,6 +1,6 @@
 # Cripto Monitor — PROJETO.md
 
-> Status: **em andamento**. Etapa 1 concluída em 22/11/2026. Veja o andamento na seção 11.
+> Status: **em andamento**. Etapas 1 a 3 concluídas em 22/11/2026. Veja o andamento na seção 11.
 
 ---
 
@@ -189,4 +189,5 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 |---|---|
 | 1 — Esqueleto | ✅ Concluída (22/11/2026) |
 | 2 — Cotações | ✅ Concluída (22/11/2026). Fallback F1 só em memória por enquanto; persistir em `cotacoes_atuais` na Etapa 7 |
+| 3 — Ranking | ✅ Concluída (22/11/2026). Abas 4h/24h, aba guardada na URL (`?janela=`) |
 | Banco (todas as etapas) | ✅ SQL pronto e testado (PGlite). **Falta o Elias rodar no Supabase**: `supabase/COMO-USAR.md` |
