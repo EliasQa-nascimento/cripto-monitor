@@ -47,7 +47,11 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 - ✅ Cadastro público desligado no Supabase; mensagem de erro de login que não revela e-mails; redirecionamento pós-login só para caminhos internos.
 - ✅ `.env.local` e a sessão salva dos testes (`playwright/.auth/`) estão no `.gitignore`.
 - ⚠️ `SUPABASE_SERVICE_ROLE_KEY` ignora o RLS: nunca usar fora do servidor (só a partir da Etapa 7).
-- ⚠️ Antes de publicar: rodar a skill `seguranca` e fixar a região da Vercel em São Paulo (`gru1`), porque a Binance bloqueia os EUA.
+- ✅ Revisão de segurança antes do 1º deploy (22/11/2026): nenhum segredo no código nem no histórico do Git, 0 vulnerabilidades no `npm audit`, sem `dangerouslySetInnerHTML`, logs sem dados pessoais.
+- ✅ Cabeçalhos de segurança em `next.config.ts`: CSP parcial (`frame-ancestors 'none'`, `base-uri`, `form-action`, `object-src`), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS.
+- ✅ Região da Vercel fixada em São Paulo (`gru1`, em `vercel.json`), porque a Binance bloqueia os EUA.
+- ⚠️ CSP completa (com `script-src` e nonce) ainda não: exige renderização com nonce no Next. Avaliar quando o app crescer.
+- ⚠️ LGPD: o usuário ainda não consegue apagar os próprios dados pela tela (hoje só pelo painel do Supabase). Aceitável com 2 usuários conhecidos; obrigatório se abrir para outras pessoas.
 - Desempenho: cada abertura do painel faz 3 chamadas externas (Binance 4h, Binance 24h, câmbio) em paralelo, ~1–2 s.
 
 ## Histórico
