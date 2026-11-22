@@ -153,7 +153,23 @@ Sem `E2E_EMAIL`/`E2E_SENHA`, os testes que precisam de login são **pulados**, n
 
 ## 9. Deploy
 
-Ainda **não publicado**. Vai para a Vercel na Etapa 9 (skill `deploy`), com a função fixada em São Paulo (`gru1`), porque a Binance bloqueia acessos dos EUA. Antes, rodar a skill `seguranca`.
+**Produção:** https://cripto-monitor-eta.vercel.app (Vercel, plano Hobby, publicado em 22/11/2026).
+
+| Item | Valor |
+|---|---|
+| Repositório | `github.com/EliasQa-nascimento/cripto-monitor` (privado) |
+| Branch de produção | `main`: **todo push na `main` publica sozinho** |
+| Região | `gru1` (São Paulo), em `vercel.json`. A Binance bloqueia servidores dos EUA |
+| Variáveis na Vercel | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Production e Preview). A `SUPABASE_SERVICE_ROLE_KEY` entra só na Etapa 7 |
+| Deployment Protection | Os endereços internos (`cripto-monitor-<hash>-eliasqa-nascimento.vercel.app`) pedem login da Vercel; o domínio público acima não |
+
+**Publicar uma mudança:** testes verdes → merge na `main` → `git push`. Para testar o site publicado:
+
+```powershell
+$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright test
+```
+
+**Voltar atrás:** no painel da Vercel → Deployments → no deploy anterior, "Promote to Production" (ou o botão "Instant Rollback").
 
 ## 10. Decisões técnicas
 

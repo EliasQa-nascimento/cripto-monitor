@@ -21,15 +21,16 @@ Fluxo de cada etapa: **explica → Elias aprova → executa → mostra como test
 
 ## Estado
 
-Branches empilhados: `main` (Etapa 1) → `feat/banco` → `feat/cotacoes` (2) → `feat/ranking` (3) → `feat/login` (4, atual).
+**Publicado:** https://cripto-monitor-eta.vercel.app (Vercel, `gru1`). Repositório privado `github.com/EliasQa-nascimento/cripto-monitor`. **Push na `main` publica sozinho**: só fazer merge na `main` com testes verdes e com aprovação do Elias. Novas etapas: branch `feat/...` a partir da `main`.
+Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright test`.
 
-**Feito:** Etapas 1 a 4 + banco no Supabase (projeto `cripto-monitor`, São Paulo, 2 usuários, sign-up desligado). 65 testes unitários/banco + 19 E2E + lint + build passando. Detalhes em `docs/MANUAL-TECNICO.md`.
+**Feito:** Etapas 1 a 4 + banco no Supabase (projeto `cripto-monitor`, São Paulo, 2 usuários, sign-up desligado) + 1º deploy (cabeçalhos de segurança, revisão `seguranca` ok). 65 testes unitários/banco + 19 E2E (local e produção) + lint + build passando. Detalhes em `docs/MANUAL-TECNICO.md`.
 
 **Próximo:** Etapa 5 (Carteira): `src/lib/carteira.ts` (preço médio, lucro/prejuízo, lógica pura), tela `/carteira` com formulário, usa a tabela `operacoes` e a visão `posicoes` que já existem. Explicar o plano e esperar aprovação.
 
 **Pendente do Elias:**
 - Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.
-- Decidir se junta os branches na `main`.
+- Opcional: Supabase → Authentication → URL Configuration → Site URL = endereço publicado (necessário só para "esqueci a senha").
 
 **Problemas abertos:**
 - Fallback "dados desatualizados" (F1) só em memória: na Etapa 7 gravar em `cotacoes_atuais`.
@@ -40,3 +41,4 @@ Branches empilhados: `main` (Etapa 1) → `feat/banco` → `feat/cotacoes` (2) �
 - Banco inteiro feito de uma vez, com guia de queries.
 - Cores: paleta sugerida pela `layout-3d` (ainda não confirmada explicitamente).
 - Documentação: 3 manuais (o app tem 2 usuários).
+- 22/11: publicar já o que existe (Etapa 9 antecipada) e subir as próximas etapas uma a uma. Branches juntados na `main`, repositório privado.

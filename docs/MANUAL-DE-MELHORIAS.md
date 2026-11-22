@@ -1,7 +1,7 @@
 # Manual de Melhorias — Cripto Monitor
 
 > Última atualização: **22/11/2026**
-> Versão atual: **0.1.0**, com as Etapas 1 a 4 prontas (esqueleto, cotações, ranking e login). Ainda não publicado.
+> Versão atual: **0.1.0**, com as Etapas 1 a 4 prontas (esqueleto, cotações, ranking e login). Publicado em https://cripto-monitor-eta.vercel.app.
 
 ## Bugs conhecidos
 
@@ -16,7 +16,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | # | Melhoria | Benefício | Esforço (P/M/G) | Prioridade |
 |---|---|---|---|---|
 | 1 | Confirmar HYPER × HYPE e a 10ª moeda com o Carlos | Lista certa. A HYPER movimenta só ~US$ 400 mil/dia, o que sugere que a pretendida é a HYPE | P | Alta |
-| 2 | Juntar os branches empilhados (`feat/banco` → `feat/login`) na `main` | `main` reflete o que existe | P | Alta |
+| 2 | Cadastrar o endereço publicado no Supabase (Authentication → URL Configuration → Site URL) | Necessário para e-mails de "esqueci a senha" (melhoria 3) | P | Média |
 | 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
 | 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
 | 5 | Indicador de carregamento ao trocar de página e "Atualizar agora" (Etapa 7) | Saber que está buscando | P | Média |
@@ -24,7 +24,6 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 
 ## Dívida técnica
 
-- **Branches empilhados sem merge:** `main` só tem a Etapa 1.
 - **Testes E2E dependem de internet e do Supabase real:** o teste "senha errada" faz uma tentativa real de login; rodar muitas vezes seguidas pode cair no limite de tentativas do Supabase.
 - **`.env.example` e PROJETO.md** listam variáveis de etapas futuras (Telegram e cron) que ainda não são usadas.
 - **README** era o padrão do create-next-app até esta versão (agora aponta para os manuais).
@@ -64,3 +63,5 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Etapa 3: ranking com abas 4h/24h guardadas no link |
 | 22/11/2026 | Etapa 4: login (Supabase Auth), "Olá, nome", Sair só do aparelho atual |
 | 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
+| 22/11/2026 | Revisão de segurança, cabeçalhos de segurança e região São Paulo |
+| 22/11/2026 | Branches juntados na `main`, repositório privado no GitHub e **1º deploy na Vercel**: 19/19 E2E passando em produção |

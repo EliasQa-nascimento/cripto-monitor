@@ -15,7 +15,9 @@ Só duas pessoas têm acesso: o Elias e o Carlos.
 
 ## Primeiro acesso
 
-Por enquanto, o app só roda no computador do Elias, no endereço `http://localhost:3010`. Quando ele for publicado, vai ganhar um endereço na internet que abre também no celular.
+O endereço do app é **https://cripto-monitor-eta.vercel.app**. Ele abre no celular e no computador.
+
+**Dica para o celular:** abra o endereço no navegador e use "Adicionar à tela inicial". Assim o app fica com um ícone, como um aplicativo.
 
 1. Abra o endereço do app.
 2. Vai aparecer a tela **Entrar**.
@@ -78,7 +80,7 @@ Cada vez que você abre ou recarrega a página, o app busca os preços na hora. 
 A Binance não mandou a variação daquela moeda naquele momento. A moeda vai para o fim do ranking até o dado voltar.
 
 **6. Posso usar no celular?**
-Sim, a tela se ajusta ao celular. Para isso, o app precisa estar publicado na internet, o que está previsto para a Etapa 9.
+Sim. Abra https://cripto-monitor-eta.vercel.app no navegador do celular: a tela se ajusta sozinha.
 
 ## Problemas e soluções
 
@@ -89,7 +91,8 @@ Sim, a tela se ajusta ao celular. Para isso, o app precisa estar publicado na in
 | Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
 | "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
 | "⚠️ Dados podem estar desatualizados" | A última busca falhou e o app mostra os últimos preços que conseguiu, com o horário deles. |
-| A página não abre (`localhost` recusou a conexão) | O app não está ligado no computador do Elias. |
+| A página não abre | Confira a internet e se o endereço é exatamente `cripto-monitor-eta.vercel.app`. Se continuar, avise o Elias. |
+| Apareceu uma tela de login **da Vercel** | Você abriu um endereço interno. Use `https://cripto-monitor-eta.vercel.app`. |
 
 ## Contato
 
