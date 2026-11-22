@@ -1,5 +1,6 @@
 import "server-only";
 import { after } from "next/server";
+import { verificarAlertas } from "./alertas-servidor";
 import { carregarCotacoesSalvas, salvarCotacoesAtuais } from "./cotacoes-banco";
 import { obterCotacoes, type EstadoCotacoes } from "./obter-cotacoes";
 
@@ -23,6 +24,12 @@ export function obterCotacoesDoServidor(): Promise<EstadoCotacoes> {
         } catch (e) {
           ultimaGravacao = 0; // tenta de novo na próxima
           console.error("[cotacoes] não salvou a reserva:", e instanceof Error ? e.message : e);
+        }
+        // Aproveita a busca para conferir os alertas (F6), sem esperar o cron das 9h.
+        try {
+          await verificarAlertas(dados.cotacoes);
+        } catch (e) {
+          console.error("[alertas] verificação falhou:", e instanceof Error ? e.message : e);
         }
       });
     },

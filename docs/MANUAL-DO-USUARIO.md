@@ -106,6 +106,27 @@ A lista de especialistas é **dos dois**: o que você cadastra, o Carlos também
 
 **Ver por moeda:** use os botões de moeda no topo da página, ou toque em **📝 Anotações** no cartão da moeda, no painel.
 
+## Alertas no Telegram
+
+Toque em **Alertas**, no menu.
+
+**Conectar o Telegram (uma vez só):**
+1. Toque em **Abrir o bot ↗**. O Telegram abre o bot do Cripto Monitor.
+2. Toque em **Começar** (ou **Iniciar**).
+3. Volte ao app e toque em **Já mandei**. Aparece "✅ Conectado", e chega uma mensagem de confirmação no Telegram.
+
+**Criar um alerta:**
+1. Escolha a **moeda**. O app mostra o preço de agora, para ajudar.
+2. Escolha **acima de** ou **abaixo de** e digite o **preço em dólar**.
+3. Toque em **Criar alerta**.
+
+Quando o preço passar do valor, chega uma mensagem no Telegram, e o alerta vai para **Já disparados**. Ele não avisa de novo.
+
+**Bom saber:**
+- Os alertas são conferidos **às 9h**, quando alguém toca em **Atualizar agora** e quando alguém abre o app (no máximo 1 vez por minuto). **Não é em tempo real**: se ninguém abrir o app, o aviso só sai às 9h.
+- Todo dia às 9h chega o **resumo**, com as 3 maiores altas e as 3 maiores quedas de 24h. Para desligar, toque em **🔔 Resumo das 9h** na página de alertas.
+- Cada um vê e recebe só os próprios alertas.
+
 ## Sair
 
 Toque em **Sair**, no canto de cima. Você volta para a tela de login.
@@ -141,6 +162,8 @@ Sim. Abra https://cripto-monitor-eta.vercel.app no navegador do celular: a tela 
 | "Você não tem X suficiente para essa venda" | A venda é maior do que as compras registradas daquela moeda. Confira se registrou todas as compras. |
 | "Não dá para excluir: suas vendas ficariam maiores que as compras" | Exclua primeiro a venda e depois a compra. |
 | O lucro aparece como "sem cotação" | A Binance não respondeu agora. Recarregue a página em instantes. |
+| "Ainda não achei sua mensagem" ao conectar o Telegram | Abra o link pelo botão **Abrir o bot**, toque em **Começar** no Telegram e só depois em **Já mandei**. |
+| O alerta disparou, mas não chegou mensagem | Confira se o Telegram aparece como "✅ Conectado" na página de alertas. |
 | Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
 | "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
 | "⚠️ Dados podem estar desatualizados" | A Binance não respondeu, e o app mostra os últimos preços que guardou, com o horário deles. Toque em **Atualizar agora** daqui a pouco. |

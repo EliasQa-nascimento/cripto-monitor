@@ -22,6 +22,8 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 5 | Gráfico com o histórico das 9h (`cotacoes_diarias`) | Ver a evolução de cada moeda | M | Baixa |
 | 7 | Mostrar o nome de quem cadastrou (hoje aparece "outro usuário": o RLS de `perfis` só deixa ler o próprio) | Mais claro | P | Baixa |
 | 8 | Comparar o preço da anotação com o de hoje ("+12% desde a dica") | Avaliar especialistas | P | Média |
+| 9 | Alertas mais frequentes: agendador externo grátis (ex.: cron-job.org) chamando uma rota só de verificação de alertas a cada 15 min | Alertas mais perto do tempo real (hoje: 9h + uso do app) | P | Média |
+| 10 | Reativar um alerta já disparado com um toque | Não precisar criar de novo | P | Baixa |
 | 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
 
 ## Dívida técnica
@@ -68,6 +70,7 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
 | 22/11/2026 | Revisão de segurança, cabeçalhos de segurança e região São Paulo |
 | 22/11/2026 | Branches juntados na `main`, repositório privado no GitHub e **1º deploy na Vercel**: 19/19 E2E passando em produção |
+| 22/11/2026 | Etapa 8: alertas de preço e resumo das 9h no Telegram, conexão pelo link do bot |
 | 22/11/2026 | Etapa 6: especialistas (atalhos compartilhados) e anotações por moeda (privadas ou compartilhadas, com preço da hora); link "Anotações" no cartão do painel |
 | 22/11/2026 | Etapa 7: botão "Atualizar agora", cron das 9h com retrato diário e reserva de cotações no banco (corrige o bug do aviso "desatualizado" só em memória) |
 | 22/11/2026 | Etapa 5: carteira (registrar compra/venda, preço médio, lucro realizado e não realizado, excluir com confirmação) e menu Painel/Carteira |

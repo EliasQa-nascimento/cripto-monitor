@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/", rotulo: "Painel" },
   { href: "/carteira", rotulo: "Carteira" },
   { href: "/especialistas", rotulo: "Especialistas" },
+  { href: "/alertas", rotulo: "Alertas" },
 ] as const;
 
 /** Menu principal. A página atual fica marcada (aria-current) e "afundada". */

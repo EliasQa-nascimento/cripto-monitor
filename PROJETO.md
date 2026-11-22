@@ -1,6 +1,6 @@
 # Cripto Monitor — PROJETO.md
 
-> Status: **em andamento**. Etapas 1 a 5 concluídas e **publicadas** em 22/11/2026: https://cripto-monitor-eta.vercel.app Veja o andamento na seção 11.
+> Status: **em andamento**. Etapas 1 a 9 do MVP concluídas e **publicadas** em 22/11/2026: https://cripto-monitor-eta.vercel.app Veja o andamento na seção 11.
 
 ---
 
@@ -196,5 +196,6 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 | 5 — Carteira | ✅ Concluída (22/11/2026). `/carteira`, `src/lib/carteira.ts`, venda sem saldo barrada pelo banco |
 | 6 — Especialistas e anotações | ✅ Concluída (22/11/2026). `/especialistas`, filtro por moeda, link no cartão do painel |
 | 7 — Atualização 9h + botão | ✅ Concluída (22/11/2026). `/api/cron` com `CRON_SECRET`, retrato em `cotacoes_diarias`, reserva em `cotacoes_atuais` (fallback F1 persistente), botão "Atualizar agora" |
+| 8 — Alertas no Telegram | ✅ Concluída (22/11/2026). `/alertas`, conexão via link do bot, verificação no cron + `after()`, resumo das 9h. Decisão da Etapa 7 sobre o cron: aceitar 1x/dia (Hobby) + verificação no uso do app |
 | 9 — Publicar (antecipada) | 🟡 1º deploy feito em 22/11/2026 (Vercel, região `gru1`, 19/19 E2E em produção). Cron configurado em `vercel.json` (Etapa 7). Decisão do Elias: publicar já o que existe e subir as próximas etapas uma a uma |
 | Banco (todas as etapas) | ✅ SQL testado (PGlite) e rodado no Supabase (projeto `cripto-monitor`, São Paulo) em 22/11/2026 |

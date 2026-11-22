@@ -32,7 +32,9 @@ Etapa 5 publicada (25/25 E2E em produção). **Etapa 7 pronta** no branch `feat/
 
 **Etapa 6 pronta** no branch `feat/especialistas` (empilhado sobre `feat/atualizacao`): `/especialistas`, `src/lib/especialistas{,-dados}.ts`, `components/{Especialistas,FormEspecialista,FormAnotacao,BotaoExcluir}.tsx`. 142 unit + 31 E2E.
 
-**Próximo:** Elias cadastra `SUPABASE_SERVICE_ROLE_KEY` e `CRON_SECRET` na Vercel → merge `feat/especialistas` (contém a 7) → `main` + push → E2E em produção + chamar o cron de produção. Depois: Etapa 8 (Telegram; Elias cria o bot no @BotFather e põe `TELEGRAM_BOT_TOKEN` no `.env.local` e na Vercel).
+Etapas 6 e 7 publicadas (31/31 E2E e cron em produção OK). **Etapa 8 (Telegram)** no branch `feat/telegram`: `/alertas`, `src/lib/{alertas,alertas-servidor,telegram}.ts`, `components/{Alertas,FormAlerta,ConectarTelegram}.tsx`; cron também confere alertas e manda resumo. 158 unit + 33 E2E. E2E de alertas usa preço 987.654.321 (nunca dispara).
+
+**Próximo:** Elias cria o bot (@BotFather), põe `TELEGRAM_BOT_TOKEN` no `.env.local` e na Vercel (Production) → Redeploy → teste manual: conectar Telegram + alerta que dispara + chamar o cron (resumo). Etapa 10 (pontuação) depende do Carlos.
 
 **Pendente do Elias:**
 - Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.

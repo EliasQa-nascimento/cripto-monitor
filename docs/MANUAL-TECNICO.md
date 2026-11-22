@@ -96,7 +96,7 @@ No PowerShell do Elias use `npm.cmd`/`npx.cmd`, porque o `npm.ps1` é bloqueado.
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → *API URL* (terminando em `.supabase.co`, **sem** `/rest/v1`) | Login e banco |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys → *publishable* | Login e banco (o RLS protege) |
 | `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Gravar cotações (reserva e cron) |
-| `TELEGRAM_BOT_TOKEN` | @BotFather | Etapa 8 |
+| `TELEGRAM_BOT_TOKEN` | @BotFather → `/newbot` | Alertas, resumo das 9h e o código de conexão |
 | `CRON_SECRET` | texto longo aleatório (mínimo 16; o nosso tem 48) | Senha da rota `/api/cron`. A Vercel envia sozinha no cron |
 | `E2E_EMAIL` / `E2E_SENHA` | um dos 2 usuários | Só os testes E2E |
 
@@ -118,7 +118,9 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 **Reserva de cotações (F1):** a cada busca bem-sucedida, `obterCotacoesDoServidor()` (`src/lib/cotacoes-servidor.ts`) grava `cotacoes_atuais` com `after()`, no máximo 1 vez por minuto, sem atrasar a tela. Se a Binance cair: usa a memória; se o servidor reiniciou, lê `cotacoes_atuais` e mostra "dados podem estar desatualizados". As gravações usam `src/lib/supabase/admin.ts` (service_role, só no servidor).
 
-**Hoje o app usa** `perfis` (nome no "Olá"), `operacoes` (carteira), `cotacoes_atuais`, `cotacoes_diarias` e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
+**Alertas (F6):** `verificarAlertas()` (`src/lib/alertas-servidor.ts`) roda no cron e no `after()` de cada busca boa (no máximo 1x/min). Cada alerta é marcado `disparado_em` com update condicional (`is null`) **antes** de enviar: nunca avisa duas vezes. Telegram em `src/lib/telegram.ts` (Bot API via `fetch`; erros nunca incluem a URL com o token). Sem webhook: a conexão usa `getUpdates`.
+
+**Hoje o app usa todas as tabelas:** `perfis`, `operacoes`, `alertas`, `especialistas`, `anotacoes`, `cotacoes_atuais`, `cotacoes_diarias`, `moedas` e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
 
 ## 7. Rotas
 
@@ -131,8 +133,11 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `/especialistas` | GET | Especialistas (lista compartilhada) e anotações. `?moeda=SOL` filtra os dois | Logado |
 | `cadastrarEspecialista` / `excluirEspecialista` | POST | Valida (`src/lib/especialistas.ts`: https obrigatório, rede detectada pelo link) e grava; excluir só o próprio (RLS; `count = 0` → "Só quem cadastrou pode excluir") | Logado |
 | `criarAnotacao` / `excluirAnotacao` | POST | Grava com o preço da reserva (`cotacoes_atuais`) no campo `preco_usd_na_hora`; privada salvo se `compartilhada` | Logado |
+| `/alertas` | GET | Telegram (conectar, resumo liga/desliga, desconectar), novo alerta com preço atual, pendentes e disparados | Logado |
+| `criarAlerta` / `excluirAlerta` | POST | Valida (`src/lib/alertas.ts`) e grava em `alertas` (RLS: só o próprio) | Logado |
+| `conectarTelegram` | POST | `getUpdates` do bot, acha o `/start <código>` (HMAC do id do usuário com o token) em conversa privada e grava `perfis.telegram_chat_id` | Logado |
 | `atualizarAgora` (Server Action) | POST | Botão "Atualizar agora": `obterUsuario` → `refresh()` (a tela busca as cotações de novo) | Logado |
-| `/api/cron` | GET | Tarefa das 9h: busca cotações, grava `cotacoes_diarias` (retrato do dia) e `cotacoes_atuais`. Agenda em `vercel.json` (`0 12 * * *` UTC = 9h de Brasília; no plano Hobby pode atrasar até ~1h) | Só com `Authorization: Bearer <CRON_SECRET>` (o proxy não redireciona esta rota) |
+| `/api/cron` | GET | Tarefa das 9h: busca cotações, grava `cotacoes_diarias` (retrato do dia) e `cotacoes_atuais`, confere alertas e manda o resumo no Telegram (falha do Telegram não derruba o retrato). Agenda em `vercel.json` (`0 12 * * *` UTC = 9h de Brasília; no plano Hobby pode atrasar até ~1h) | Só com `Authorization: Bearer <CRON_SECRET>` (o proxy não redireciona esta rota) |
 | `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
 | `entrar` (Server Action) | POST | Valida os campos, chama `signInWithPassword`, redireciona para `destinoSeguro(proximo)` | Qualquer um |
 | `sair` (Server Action) | POST | `signOut({ scope: "local" })`: sai só deste aparelho | Logado |
@@ -143,8 +148,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 | Comando | O que roda | Quantos |
 |---|---|---|
-| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 142 |
-| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 31 |
+| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 158 |
+| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`**. Na 1ª rodada local, páginas novas podem estourar o tempo enquanto compilam: rode de novo | 33 |
 | `npm.cmd run lint` / `npx.cmd tsc --noEmit` / `npm.cmd run build` | Qualidade e build | — |
 
 | Arquivo | Cobre |
@@ -153,6 +158,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `unit/ranking.test.ts` | Ordem 4h/24h, negativos, empate por símbolo, `null` no fim |
 | `unit/carteira.test.ts` | Preço médio, venda e lucro realizado, prejuízo, arredondamento, sem cotação, leitura de "0,5"/"1.234,56", validação do formulário, fuso de Brasília |
 | `e2e/carteira.spec.ts` | Menu, validação, compra, venda sem saldo recusada pelo banco, excluir com confirmação. **Grava no Supabase real**: cada operação leva a marca `e2e-<projeto>-<hora>` na observação e é apagada no fim; desktop usa UNI e celular usa AAVE |
+| `unit/alertas.test.ts` | Regra acima/abaixo, validação, mensagens e resumo (top 3), código de conexão, `/start` só em conversa privada, cliente do Telegram sem vazar o token |
+| `e2e/alertas.spec.ts` | Página de alertas, validação, criar e excluir. Usa preço absurdo (987.654.321) para **nunca disparar** e não mandar mensagem real |
 | `unit/especialistas.test.ts` | Detecção da rede (inclusive domínio falso parecido), https obrigatório, recusa `javascript:`, validação de especialista e anotação |
 | `e2e/especialistas.spec.ts` | Cadastro (link inválido mantém o digitado), "Abrir perfil" com `target=_blank` + `noopener`, anotação vista pela moeda a partir do painel. Grava no Supabase real com marca e apaga no fim (desktop ZEC, celular AVAX) |
 | `unit/atualizacao.test.ts` | Senha do cron, cron livre do proxy, conversão para o banco, reserva quando a API cai |
