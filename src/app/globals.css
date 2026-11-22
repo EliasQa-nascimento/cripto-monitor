@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Tokens do padrão layout-3d. Paleta sugerida da skill (o projeto ainda não tinha cores).
+   Verde = alta, vermelho = queda (PROJETO.md, seção 2). */
+:root {
+  --cor-fundo: #0b1020;
+  --cor-superficie: #141a2e;
+  --cor-superficie-2: #1c2440;
+  --cor-texto: #eef1fa;
+  --cor-texto-suave: #a3abc4;
+  --cor-primaria: #ff7a1a;
+  --cor-primaria-escura: #c85a08;
+  --cor-alta: #2ecc8f;
+  --cor-queda: #ff5d6c;
+
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.2);
+  --sombra-2: 0 4px 8px rgb(0 0 0 / 0.3), 0 12px 24px rgb(0 0 0 / 0.25);
+  --sombra-3: 0 10px 20px rgb(0 0 0 / 0.35), 0 30px 60px rgb(0 0 0 / 0.35);
+  --brilho-topo: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --borda: rgb(255 255 255 / 0.06);
+
+  --raio: 16px;
+  --raio-pequeno: 10px;
+  --transicao: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --cor-fundo: #f3f5fb;
+    --cor-superficie: #ffffff;
+    --cor-superficie-2: #ffffff;
+    --cor-texto: #141a2e;
+    --cor-texto-suave: #4b5470;
+    --cor-primaria: #c2560a;
+    --cor-primaria-escura: #8f3f06;
+    --cor-alta: #0f7a52;
+    --cor-queda: #c62839;
+    --sombra-1: 0 1px 2px rgb(20 26 46 / 0.08), 0 2px 6px rgb(20 26 46 / 0.06);
+    --sombra-2: 0 4px 8px rgb(20 26 46 / 0.08), 0 12px 24px rgb(20 26 46 / 0.08);
+    --sombra-3: 0 10px 20px rgb(20 26 46 / 0.1), 0 30px 60px rgb(20 26 46 / 0.12);
+    --brilho-topo: inset 0 1px 0 rgb(255 255 255 / 0.6);
+    --borda: rgb(20 26 46 / 0.08);
+  }
+}
+
+@theme inline {
+  --color-fundo: var(--cor-fundo);
+  --color-superficie: var(--cor-superficie);
+  --color-texto: var(--cor-texto);
+  --color-texto-suave: var(--cor-texto-suave);
+  --color-primaria: var(--cor-primaria);
+  --color-alta: var(--cor-alta);
+  --color-queda: var(--cor-queda);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgb(255 122 26 / 0.08), transparent 60%),
+    var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.card-3d {
+  background: linear-gradient(180deg, var(--cor-superficie-2), var(--cor-superficie));
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-2), var(--brilho-topo);
+}
+
+.botao-3d {
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 700;
+  border-radius: var(--raio-pequeno);
+  padding: 0.75rem 1.25rem;
+  min-height: 48px;
+  box-shadow: 0 5px 0 var(--cor-primaria-escura), var(--sombra-1);
+  transition: transform 80ms, box-shadow 80ms;
+}
+.botao-3d:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--cor-primaria-escura), var(--sombra-1);
+}
+.botao-3d:disabled {
+  opacity: 0.6;
+}
+
+.vidro {
+  background: color-mix(in srgb, var(--cor-superficie) 60%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--borda);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
