@@ -1,6 +1,6 @@
 # Cripto Monitor — PROJETO.md
 
-> Status: **em andamento**. Etapas 1 a 3 concluídas em 22/11/2026. Veja o andamento na seção 11.
+> Status: **em andamento**. Etapas 1 a 4 concluídas em 22/11/2026. Veja o andamento na seção 11.
 
 ---
 
@@ -73,7 +73,7 @@ A lista deve ficar **num único arquivo de configuração** (`src/lib/moedas.ts`
 
 ## 5. Fora do escopo (por enquanto)
 
-- Pontuação "vale a pena olhar" (tendência, volatilidade, volume, ATH, ranking). Os critérios ainda vão ser definidos por Elias e Carlos e o recurso entra na Etapa 9.
+- Pontuação "vale a pena olhar" (tendência, volatilidade, volume, ATH, ranking). Os critérios ainda vão ser definidos por Elias e Carlos e o recurso entra na Etapa 10.
 - Análise por IA dos dados.
 - Cadastro aberto e uso por outras pessoas (produto).
 - Conexão com corretoras, compra e venda automáticas.
@@ -107,6 +107,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=      # só no servidor (cron)
 TELEGRAM_BOT_TOKEN=
 CRON_SECRET=                    # protege a rota do cron
+E2E_EMAIL=                      # só para os testes E2E com login
+E2E_SENHA=
 ```
 
 ## 7. Estrutura de pastas prevista
@@ -190,4 +192,5 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 | 1 — Esqueleto | ✅ Concluída (22/11/2026) |
 | 2 — Cotações | ✅ Concluída (22/11/2026). Fallback F1 só em memória por enquanto; persistir em `cotacoes_atuais` na Etapa 7 |
 | 3 — Ranking | ✅ Concluída (22/11/2026). Abas 4h/24h, aba guardada na URL (`?janela=`) |
-| Banco (todas as etapas) | ✅ SQL pronto e testado (PGlite). **Falta o Elias rodar no Supabase**: `supabase/COMO-USAR.md` |
+| 4 — Login | ✅ Concluída (22/11/2026). Proxy + 2ª trava no servidor, `/login`, "Olá, nome", Sair só do aparelho. Manuais em `docs/` |
+| Banco (todas as etapas) | ✅ SQL testado (PGlite) e rodado no Supabase (projeto `cripto-monitor`, São Paulo) em 22/11/2026 |

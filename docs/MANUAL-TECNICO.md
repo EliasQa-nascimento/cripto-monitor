@@ -1,0 +1,183 @@
+# Manual Técnico — Cripto Monitor
+
+> Última atualização: **22/11/2026** (Etapa 4, Login, concluída)
+
+## 1. Visão geral
+
+Site para **duas pessoas** (Elias e Carlos) acompanharem uma lista fixa de criptomoedas: preço em USD e BRL, variação de 4h e 24h e um ranking das que mais subiram. O acesso exige login. Carteira, especialistas, atualização das 9h e alertas no Telegram vêm nas próximas etapas (ver [PROJETO.md](../PROJETO.md), seção 8).
+
+O sistema **só consulta** dados públicos. Ele não se conecta a corretoras e não compra nem vende nada.
+
+## 2. Stack
+
+| Tecnologia | Versão | Para que serve |
+|---|---|---|
+| Next.js (App Router, Cache Components, Partial Prefetching) | 16.4.6 | Páginas, Server Actions e proxy |
+| React | 19.3.0 | Interface |
+| TypeScript | 5 | Tipagem |
+| Tailwind CSS | 4.3.3 | Estilo (tokens em `src/app/globals.css`) |
+| Supabase (`@supabase/ssr` 0.12, `@supabase/supabase-js` 2.119) | — | Postgres, login (Auth) e RLS |
+| Binance (`data-api.binance.vision`) | API pública | Cotações e variação 4h/24h, sem chave |
+| AwesomeAPI | API pública | Câmbio USD→BRL |
+| Vitest + PGlite | 5.1 / 0.5 | Testes unitários e do banco (Postgres simulado) |
+| Playwright | 1.65 | Testes E2E no navegador (desktop e celular) |
+
+## 3. Arquitetura
+
+```mermaid
+flowchart LR
+  N[Navegador] -->|toda requisição| P[src/proxy.ts<br/>renova sessão<br/>sem login → /login]
+  P --> L[/login<br/>FormLogin + acoes.ts/]
+  P --> H[/ painel<br/>page.tsx/]
+  L -->|signInWithPassword| SA[(Supabase Auth)]
+  H --> S[Saudacao<br/>obterUsuario]
+  H --> C[ListaCotacoes<br/>obterUsuario + obterCotacoes]
+  S -->|getClaims + perfis| SB[(Supabase Postgres<br/>RLS)]
+  C --> B[Binance data-api]
+  C --> A[AwesomeAPI câmbio]
+  C --> R[RankingCotacoes<br/>cliente: abas 4h/24h]
+```
+
+**Duas travas de login:**
+1. `src/proxy.ts` roda antes de cada página. Valida o token com `getClaims()` e manda para `/login` quem não está logado, guardando o destino em `?proximo=`.
+2. `src/lib/auth.ts` (`obterUsuario`) confere de novo no servidor, dentro de cada parte da tela que mostra dados. As Server Actions (`entrar`, `sair`) também se conferem sozinhas.
+
+## 4. Estrutura de pastas
+
+```
+cripto-monitor/
+├─ PROJETO.md                 # plano, critérios de aceite, andamento (fonte da verdade)
+├─ CLAUDE.md / AGENTS.md      # regras para o assistente de código
+├─ docs/                      # estes 3 manuais
+├─ supabase/
+│  ├─ migrations/             # 100 estrutura, 200 RLS, 300 moedas (rodar nesta ordem)
+│  ├─ COMO-USAR.md            # passo a passo de montar o banco
+│  ├─ verificar.sql           # confere se o banco ficou certo
+│  └─ consultas-uteis.sql     # consultas do dia a dia
+├─ src/
+│  ├─ proxy.ts                # 1ª trava do login (no Next 16 o "middleware" chama "proxy")
+│  ├─ app/
+│  │  ├─ page.tsx             # painel: saudação + cotações + ranking
+│  │  ├─ login/page.tsx       # tela de login
+│  │  ├─ login/acoes.ts       # Server Actions entrar / sair
+│  │  └─ globals.css          # tokens de cor e classes 3D (card-3d, botao-3d, aba-3d, campo-3d)
+│  ├─ components/             # CartaoMoeda, Variacao, ListaCotacoes, RankingCotacoes, FormLogin, Saudacao
+│  └─ lib/
+│     ├─ moedas.ts            # lista de moedas (único lugar no código)
+│     ├─ binance.ts, cambio.ts, cotacoes.ts, obter-cotacoes.ts   # busca e montagem das cotações
+│     ├─ ranking.ts           # ordenação pura + leitura de ?janela=
+│     ├─ formatar.ts          # moeda, %, horário em pt-BR
+│     ├─ rotas.ts             # regra pura de redirecionamento + destino seguro
+│     ├─ login.ts             # validação e mensagens do login (puro)
+│     ├─ auth.ts              # 2ª trava: obterUsuario()
+│     └─ supabase/            # config.ts (variáveis) e servidor.ts (cliente com cookies)
+└─ tests/
+   ├─ unit/                   # Vitest
+   ├─ db/                     # Vitest + PGlite (migrações e RLS)
+   └─ e2e/                    # Playwright
+```
+
+## 5. Como rodar localmente
+
+**Pré-requisitos:** Node.js 20.12 ou mais novo, e o banco montado no Supabase (ver [supabase/COMO-USAR.md](../supabase/COMO-USAR.md)).
+
+```powershell
+npm.cmd install
+copy .env.example .env.local   # e preencha (abaixo)
+npm.cmd run dev                # http://localhost:3010
+```
+
+No PowerShell do Elias use `npm.cmd`/`npx.cmd`, porque o `npm.ps1` é bloqueado. A porta é a **3010**; a 3000 é de outro projeto.
+
+**Variáveis (`.env.local`, nunca no Git):**
+
+| Variável | Onde pegar | Usada em |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → *API URL* (terminando em `.supabase.co`, **sem** `/rest/v1`) | Login e banco |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys → *publishable* | Login e banco (o RLS protege) |
+| `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Etapa 7 (cron) |
+| `TELEGRAM_BOT_TOKEN` | @BotFather | Etapa 8 |
+| `CRON_SECRET` | texto longo aleatório | Etapa 7 |
+| `E2E_EMAIL` / `E2E_SENHA` | um dos 2 usuários | Só os testes E2E |
+
+## 6. Banco de dados
+
+O detalhe completo (tabelas, regras e consultas) está em [supabase/COMO-USAR.md](../supabase/COMO-USAR.md). Resumo:
+
+| Tabela | Guarda | Acesso (RLS) |
+|---|---|---|
+| `moedas` | Lista de moedas (espelho de `src/lib/moedas.ts`) | Logados leem |
+| `perfis` | Nome e `chat_id` do Telegram; criado por gatilho ao criar o usuário | Cada um o seu |
+| `operacoes` + visão `posicoes` | Compras/vendas, preço médio | Cada um as suas |
+| `alertas` | Alertas de preço | Cada um os seus |
+| `cotacoes_atuais`, `cotacoes_diarias` | Último preço e retrato das 9h | Logados leem; só o servidor grava |
+| `especialistas` | Atalhos para perfis | Os dois leem; cada um edita o seu |
+| `anotacoes` | Anotações por moeda | Privada, ou dos dois se `compartilhada` |
+
+Regras no próprio banco: não deixa vender mais do que se tem, não aceita moeda fora da lista, ninguém troca o dono de um registro e visitante sem login não lê nada.
+
+**Hoje o app usa** `perfis` (nome no "Olá") e o Auth. As outras tabelas já existem e entram nas Etapas 5 a 8.
+
+## 7. Rotas
+
+| Caminho | Método | O que faz | Quem acessa |
+|---|---|---|---|
+| `/` | GET | Painel: saudação, cotações, ranking. `?janela=4h\|24h` escolhe a aba | Logado |
+| `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
+| `entrar` (Server Action) | POST | Valida os campos, chama `signInWithPassword`, redireciona para `destinoSeguro(proximo)` | Qualquer um |
+| `sair` (Server Action) | POST | `signOut({ scope: "local" })`: sai só deste aparelho | Logado |
+
+`destinoSeguro` aceita só caminho interno: bloqueia `//site`, `https://...` e `/\site`, para o link de login não servir de ponte para site falso.
+
+## 8. Testes
+
+| Comando | O que roda | Quantos |
+|---|---|---|
+| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 65 |
+| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 19 |
+| `npm.cmd run lint` / `npx.cmd tsc --noEmit` / `npm.cmd run build` | Qualidade e build | — |
+
+| Arquivo | Cobre |
+|---|---|
+| `unit/cotacoes.test.ts` | Montagem de preço USD/BRL, variação, falhas da API, fallback |
+| `unit/ranking.test.ts` | Ordem 4h/24h, negativos, empate por símbolo, `null` no fim |
+| `unit/rotas.test.ts` | Redirecionamento e destino seguro |
+| `unit/login.test.ts` | Validação dos campos e tradução dos erros do Supabase |
+| `unit/moedas.test.ts`, `unit/variacao.test.tsx` | Lista de moedas e selo verde/vermelho |
+| `db/banco.test.ts` | Migrações, RLS (um não vê o outro), saldo, gatilhos |
+| `e2e/login.setup.ts` | Entra uma vez e salva a sessão em `playwright/.auth/` (fora do Git) |
+| `e2e/login.spec.ts` | Sem login → `/login`, destino lembrado, campos vazios, senha errada, login certo + Sair |
+| `e2e/inicio.spec.ts`, `e2e/ranking.spec.ts` | Cotações na tela e ordem das abas (já logado) |
+
+Sem `E2E_EMAIL`/`E2E_SENHA`, os testes que precisam de login são **pulados**, não falham.
+
+## 9. Deploy
+
+Ainda **não publicado**. Vai para a Vercel na Etapa 9 (skill `deploy`), com a função fixada em São Paulo (`gru1`), porque a Binance bloqueia acessos dos EUA. Antes, rodar a skill `seguranca`.
+
+## 10. Decisões técnicas
+
+| Decisão | Por quê |
+|---|---|
+| `data-api.binance.vision` em vez de `api.binance.com` | Dados públicos, sem chave e com menos bloqueio por região |
+| Supabase Auth + RLS | Login pronto, e o isolamento entre usuários é garantido no banco, mesmo se o app tiver bug |
+| Sem cadastro público | São só 2 usuários, criados no painel; o sign-up está desligado |
+| `getClaims()` em vez de `getSession()` | Valida a assinatura do token; o `getSession` confia no cookie |
+| Proxy + `obterUsuario()` (duas travas) | Recomendação do Next 16: o proxy sozinho não protege Server Actions se o matcher mudar |
+| `connection()` antes de cookies e Supabase | Com Cache Components, ler a hora ou a sessão fora do acesso real quebra o build ou gera "blocking-prerender" |
+| Abas no cliente com `history.replaceState` | Trocar de aba não busca a Binance de novo, e a aba fica no link |
+| Mensagem única "E-mail ou senha incorretos" | Não revela quais e-mails têm conta |
+| `signOut({ scope: "local" })` | Sair no PC não derruba o celular |
+
+## 11. Problemas comuns
+
+| Erro | Causa | Solução |
+|---|---|---|
+| `ERR_CONNECTION_REFUSED` em `localhost:3010` | Servidor desligado | `npm.cmd run dev` |
+| Todas as páginas dão erro "Faltam NEXT_PUBLIC_SUPABASE_URL..." | `.env.local` ausente ou incompleto | Preencher conforme a seção 5 |
+| Login sempre falha com URL certa | URL com `/rest/v1/` no fim | Deixar só `https://xxxx.supabase.co` |
+| "Date.now() while prerendering" / "blocking-prerender" | Leitura de sessão ou hora sem `connection()` antes | `await connection()` no início da função de servidor |
+| E2E pula os testes logados | Falta `E2E_EMAIL`/`E2E_SENHA` | Adicionar no `.env.local` |
+| Acentos viram `Ã§` | Arquivo regravado pelo `Set-Content` do PowerShell 5.1 | Editar pelo VS Code ou pelas ferramentas de edição |
+| `git commit -m` corta a mensagem no PowerShell | Aspas na mensagem | `git commit -F arquivo.txt` |
+| USDT a ~US$ 1,03 no fim de semana | AwesomeAPI parada desde sexta | Não é bug |

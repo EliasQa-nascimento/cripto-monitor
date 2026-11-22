@@ -1,0 +1,96 @@
+# Manual do Usuário — Cripto Monitor
+
+> Última atualização: **22/11/2026**
+
+## O que é o app
+
+O Cripto Monitor mostra, num lugar só, como estão as criptomoedas que você e o Carlos acompanham:
+- o preço de cada uma em **dólar (US$)** e em **real (R$)**;
+- quanto ela **subiu ou caiu** nas últimas **4 horas** e nas últimas **24 horas**;
+- um **ranking** com as que mais subiram.
+
+> ⚠️ Os valores são **informativos** e **não são recomendação de investimento**. O app não compra nem vende nada e não pede senha de corretora.
+
+Só duas pessoas têm acesso: o Elias e o Carlos.
+
+## Primeiro acesso
+
+Por enquanto, o app só roda no computador do Elias, no endereço `http://localhost:3010`. Quando ele for publicado, vai ganhar um endereço na internet que abre também no celular.
+
+1. Abra o endereço do app.
+2. Vai aparecer a tela **Entrar**.
+3. Digite o seu **e-mail** e a sua **senha**.
+4. Toque em **Entrar**.
+
+![Tela de login](imagens/login.png)
+
+Não existe "criar conta": as duas contas já foram criadas pelo Elias. Se você esqueceu a senha, fale com o Elias (veja "Problemas e soluções").
+
+## Painel de cotações
+
+Depois de entrar, você vê o painel.
+
+![Painel](imagens/painel.png)
+
+- **No topo:** "Olá, (seu nome)" e o botão **Sair**.
+- **Barra de informações:** a hora da última atualização e o valor do dólar usado na conversão.
+- **Cartões das moedas:** cada cartão mostra:
+  - o **número da posição** no ranking;
+  - o **símbolo** e o nome (ex.: BTC, Bitcoin);
+  - o **preço em US$** (grande) e em **R$** (embaixo);
+  - o **volume** negociado em 24h, no canto;
+  - os selos de variação: **verde com ▲** quando subiu, **vermelho com ▼** quando caiu.
+
+**Dica:** para ver os preços mais novos, é só recarregar a página (F5 ou puxar a tela para baixo no celular).
+
+## Ranking (abas 4h e 24h)
+
+As moedas aparecem em ordem, **da que mais subiu para a que mais caiu**.
+
+1. A aba **4h** (laranja, já marcada) ordena pelas últimas 4 horas.
+2. Toque em **24h** para ordenar pelas últimas 24 horas. O selo da janela escolhida fica maior em cada cartão.
+
+![Abas do ranking](imagens/ranking.png)
+
+**Dica:** o app lembra a aba no endereço da página (`?janela=24h`). Se você salvar esse link nos favoritos ou mandar para alguém, ele abre direto na aba 24h.
+
+## Sair
+
+Toque em **Sair**, no canto de cima. Você volta para a tela de login.
+
+Sair num aparelho **não** desconecta os outros: se você sair no computador, o celular continua logado.
+
+## Perguntas frequentes
+
+**1. O Carlos consegue ver as minhas compras?**
+Não. Cada um vê só o que é seu, e isso é garantido pelo próprio banco de dados. (A carteira chega na próxima versão.)
+
+**2. Por que o USDT aparece um pouco acima de US$ 1?**
+O USDT é feito para valer cerca de US$ 1. No fim de semana, a cotação do dólar usada pelo app fica parada desde sexta, então a conta pode dar US$ 1,02 ou 1,03. Não é erro.
+
+**3. Por que aparece "⚠️ A confirmar" na HYPER?**
+Ainda falta confirmar se a moeda certa é a HYPER (Hyperlane) ou a HYPE (Hyperliquid). Quando o Carlos confirmar, o aviso sai.
+
+**4. De quanto em quanto tempo os preços mudam?**
+Cada vez que você abre ou recarrega a página, o app busca os preços na hora. A atualização automática às 9h vem numa próxima versão.
+
+**5. Aparece "sem dado" num selo. O que é?**
+A Binance não mandou a variação daquela moeda naquele momento. A moeda vai para o fim do ranking até o dado voltar.
+
+**6. Posso usar no celular?**
+Sim, a tela se ajusta ao celular. Para isso, o app precisa estar publicado na internet, o que está previsto para a Etapa 9.
+
+## Problemas e soluções
+
+| Problema | O que fazer |
+|---|---|
+| "E-mail ou senha incorretos." | Confira o e-mail (sem espaço no fim) e a senha. Por segurança, o app não diz qual dos dois está errado. |
+| "Muitas tentativas. Espere alguns minutos..." | Foram muitas tentativas seguidas. Espere uns minutos e tente de novo. |
+| Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
+| "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
+| "⚠️ Dados podem estar desatualizados" | A última busca falhou e o app mostra os últimos preços que conseguiu, com o horário deles. |
+| A página não abre (`localhost` recusou a conexão) | O app não está ligado no computador do Elias. |
+
+## Contato
+
+Dúvidas, ideias ou problemas: fale com o **Elias**.

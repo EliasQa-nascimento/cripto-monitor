@@ -1,0 +1,62 @@
+# Manual de Melhorias — Cripto Monitor
+
+> Última atualização: **22/11/2026**
+> Versão atual: **0.1.0**, com as Etapas 1 a 4 prontas (esqueleto, cotações, ranking e login). Ainda não publicado.
+
+## Bugs conhecidos
+
+| Descrição | Gravidade | Como reproduzir |
+|---|---|---|
+| Aviso "dados desatualizados" só funciona enquanto o servidor estiver ligado: a última cotação boa fica na memória | Média | Reiniciar o servidor com a Binance fora do ar: aparece "Não foi possível carregar" em vez dos últimos dados. Correção prevista na Etapa 7 (gravar em `cotacoes_atuais`) |
+
+Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana porque a AwesomeAPI para na sexta.
+
+## Melhorias sugeridas
+
+| # | Melhoria | Benefício | Esforço (P/M/G) | Prioridade |
+|---|---|---|---|---|
+| 1 | Confirmar HYPER × HYPE e a 10ª moeda com o Carlos | Lista certa. A HYPER movimenta só ~US$ 400 mil/dia, o que sugere que a pretendida é a HYPE | P | Alta |
+| 2 | Juntar os branches empilhados (`feat/banco` → `feat/login`) na `main` | `main` reflete o que existe | P | Alta |
+| 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
+| 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
+| 5 | Indicador de carregamento ao trocar de página e "Atualizar agora" (Etapa 7) | Saber que está buscando | P | Média |
+| 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
+
+## Dívida técnica
+
+- **Branches empilhados sem merge:** `main` só tem a Etapa 1.
+- **Testes E2E dependem de internet e do Supabase real:** o teste "senha errada" faz uma tentativa real de login; rodar muitas vezes seguidas pode cair no limite de tentativas do Supabase.
+- **`.env.example` e PROJETO.md** listam variáveis de etapas futuras (Telegram e cron) que ainda não são usadas.
+- **README** era o padrão do create-next-app até esta versão (agora aponta para os manuais).
+
+## Ideias futuras
+
+Já no plano ([PROJETO.md](../PROJETO.md), seção 8):
+- Etapa 5: carteira (compras, vendas, preço médio, lucro/prejuízo);
+- Etapa 6: especialistas e anotações por moeda;
+- Etapa 7: atualização às 9h e botão "Atualizar agora";
+- Etapa 8: alertas e resumo diário no Telegram;
+- Etapa 9: publicar;
+- Etapa 10: pontuação "vale a pena olhar".
+
+Fora do plano por enquanto: gráficos históricos e abrir para outros usuários (exige revisão jurídica sobre recomendação de investimento).
+
+## Segurança e desempenho
+
+- ✅ Duas travas de login (proxy + servidor) e RLS no banco. O isolamento entre Elias e Carlos é testado em `tests/db/banco.test.ts`.
+- ✅ Cadastro público desligado no Supabase; mensagem de erro de login que não revela e-mails; redirecionamento pós-login só para caminhos internos.
+- ✅ `.env.local` e a sessão salva dos testes (`playwright/.auth/`) estão no `.gitignore`.
+- ⚠️ `SUPABASE_SERVICE_ROLE_KEY` ignora o RLS: nunca usar fora do servidor (só a partir da Etapa 7).
+- ⚠️ Antes de publicar: rodar a skill `seguranca` e fixar a região da Vercel em São Paulo (`gru1`), porque a Binance bloqueia os EUA.
+- Desempenho: cada abertura do painel faz 3 chamadas externas (Binance 4h, Binance 24h, câmbio) em paralelo, ~1–2 s.
+
+## Histórico
+
+| Data | O que mudou |
+|---|---|
+| 22/11/2026 | Etapa 1: esqueleto (Next.js na porta 3010, Vitest, Playwright) |
+| 22/11/2026 | Banco completo no Supabase (9 objetos, RLS, gatilhos) com guia `COMO-USAR.md` |
+| 22/11/2026 | Etapa 2: cotações em USD/BRL com variação 4h/24h |
+| 22/11/2026 | Etapa 3: ranking com abas 4h/24h guardadas no link |
+| 22/11/2026 | Etapa 4: login (Supabase Auth), "Olá, nome", Sair só do aparelho atual |
+| 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
