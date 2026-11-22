@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { obterUsuario } from "@/lib/auth";
 import { obterCotacoes } from "@/lib/obter-cotacoes";
 import { formatarBrl, formatarHorario } from "@/lib/formatar";
 import { MOEDAS } from "@/lib/moedas";
@@ -10,6 +11,7 @@ const AVISOS = Object.fromEntries(MOEDAS.map((m) => [m.simbolo, m.aConfirmar]));
 export async function ListaCotacoes() {
   // Cotação muda a cada segundo: buscar sempre na hora do acesso.
   await connection();
+  await obterUsuario(); // 2ª trava: sem login não mostra nada (F3).
   const estado = await obterCotacoes();
 
   if (estado.tipo === "erro") {

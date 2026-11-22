@@ -1,7 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { MOEDAS } from "../../src/lib/moedas";
 
-// Usa a API real da Binance/AwesomeAPI: precisa de internet.
+import { MOTIVO_SEM_CREDENCIAIS, TEM_CREDENCIAIS } from "./credenciais";
+
+// Usa a API real da Binance/AwesomeAPI: precisa de internet. Começa logado (login.setup.ts).
+test.skip(!TEM_CREDENCIAIS, MOTIVO_SEM_CREDENCIAIS);
 
 test("a página inicial abre com o título e o aviso", async ({ page }) => {
   await page.goto("/");

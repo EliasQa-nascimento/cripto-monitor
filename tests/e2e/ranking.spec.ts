@@ -1,7 +1,10 @@
 ﻿import { expect, test, type Page } from "@playwright/test";
 import { MOEDAS } from "../../src/lib/moedas";
 
-// Usa a API real da Binance: precisa de internet.
+import { MOTIVO_SEM_CREDENCIAIS, TEM_CREDENCIAIS } from "./credenciais";
+
+// Usa a API real da Binance: precisa de internet. Começa logado (login.setup.ts).
+test.skip(!TEM_CREDENCIAIS, MOTIVO_SEM_CREDENCIAIS);
 
 /** Aba pelo nome exato ("4h" sozinho também casaria com "24h"). */
 const aba = (page: Page, nome: "4h" | "24h") => page.getByRole("tab", { name: nome, exact: true });

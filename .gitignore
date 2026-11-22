@@ -16,6 +16,8 @@
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+# sessão logada dos testes E2E (contém o token do usuário)
+/playwright/.auth/
 
 # next.js
 /.next/
