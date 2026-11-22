@@ -93,6 +93,30 @@ body {
   opacity: 0.6;
 }
 
+/* Aba: em relevo quando livre, afundada na cor primária quando escolhida. */
+.aba-3d {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--raio-pequeno);
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  background: linear-gradient(180deg, var(--cor-superficie-2), var(--cor-superficie));
+  border: 1px solid var(--borda);
+  box-shadow: 0 4px 0 var(--borda), var(--sombra-1), var(--brilho-topo);
+  transition: transform 80ms, box-shadow 80ms, background var(--transicao);
+}
+.aba-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--borda), var(--sombra-1);
+}
+.aba-3d[aria-selected="true"] {
+  color: #fff;
+  background: var(--cor-primaria);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--cor-primaria-escura), inset 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
 .vidro {
   background: color-mix(in srgb, var(--cor-superficie) 60%, transparent);
   backdrop-filter: blur(14px) saturate(140%);

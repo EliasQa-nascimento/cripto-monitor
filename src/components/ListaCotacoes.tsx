@@ -2,7 +2,9 @@ import { connection } from "next/server";
 import { obterCotacoes } from "@/lib/obter-cotacoes";
 import { formatarBrl, formatarHorario } from "@/lib/formatar";
 import { MOEDAS } from "@/lib/moedas";
-import { CartaoMoeda } from "./CartaoMoeda";
+import { RankingCotacoes } from "./RankingCotacoes";
+
+const AVISOS = Object.fromEntries(MOEDAS.map((m) => [m.simbolo, m.aConfirmar]));
 
 /** Parte da tela que depende da internet. Fica dentro de <Suspense> na página. */
 export async function ListaCotacoes() {
@@ -47,15 +49,7 @@ export async function ListaCotacoes() {
         </p>
       )}
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Cotações">
-        {dados.cotacoes.map((c) => (
-          <CartaoMoeda
-            key={c.simbolo}
-            cotacao={c}
-            aConfirmar={MOEDAS.find((m) => m.simbolo === c.simbolo)?.aConfirmar}
-          />
-        ))}
-      </ul>
+      <RankingCotacoes cotacoes={dados.cotacoes} avisos={AVISOS} />
     </>
   );
 }
