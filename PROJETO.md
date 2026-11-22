@@ -188,3 +188,4 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 | Etapa | Situação |
 |---|---|
 | 1 — Esqueleto | ✅ Concluída (22/11/2026) |
+| Banco (todas as etapas) | ✅ SQL pronto e testado (PGlite). **Falta o Elias rodar no Supabase**: `supabase/COMO-USAR.md` |
