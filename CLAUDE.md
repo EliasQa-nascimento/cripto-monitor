@@ -18,6 +18,22 @@ Fluxo de cada etapa: **explica → Elias aprova → executa → mostra como test
 
 ## Estado
 
+### PAUSA 22/11/2026 (Etapa 4 planejada, não começada)
+**Onde paramos:** plano da Etapa 4 (Login) apresentado ao Elias, **ainda sem aprovação explícita**. Nenhum código da Etapa 4 escrito; branch `feat/ranking` limpo. Leitura já feita: `node_modules/next/dist/docs/01-app/02-guides/authentication-with-cache-components.md` e `03-api-reference/03-file-conventions/proxy.md`.
+
+**Elias estava fazendo:** criar o projeto novo `cripto-monitor` no Supabase. Ele já tem 2 projetos lá; o plano grátis permite 2 ativos, então talvez precise pausar um antigo (não o do Josema/Rotina, se estiver em uso). Depois: rodar migrações 100 → 200 → 300, criar 2 usuários (Auto Confirm, desligar sign-up), rodar `verificar.sql`, criar `.env.local`. **Não usar um projeto existente.**
+
+**Plano da Etapa 4 (próximo passo exato, assim que o Elias aprovar):**
+1. `git switch -c feat/login`; `npm.cmd install @supabase/ssr @supabase/supabase-js`.
+2. `src/lib/supabase/` (cliente servidor + navegador).
+3. `src/proxy.ts`: renova sessão, sem login → `/login`; logado em `/login` → `/`. Matcher exclui estáticos.
+4. DAL `src/lib/auth.ts` (`getUser()`, redirect) usado dentro do `<Suspense>`; Server Actions entrar/sair se autorizam sozinhas.
+5. Tela `/login` (layout-3d, erro genérico "E-mail ou senha incorretos"), "Olá, <nome>" + botão Sair no painel.
+6. Testes: unit (regra de redirecionamento, mensagens); E2E (sem login → /login, senha errada, login certo, sair). Logado usa `E2E_EMAIL`/`E2E_SENHA` do `.env.local` (pula se ausente; nunca ler/mostrar os valores).
+7. Skill `docs` ao fim.
+
+**Pendente:** HYPER ou HYPE (volume da HYPER é só ~US$ 435 mil/24h; se for HYPE, trocar antes do seed 300 ou depois via COMO-USAR).
+
 Branches empilhados: `main` (Etapa 1) → `feat/banco` → `feat/cotacoes` (Etapa 2) → `feat/ranking` (Etapa 3, atual).
 
 **Feito:**
