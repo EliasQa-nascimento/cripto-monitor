@@ -1,51 +1,40 @@
 @import "tailwindcss";
 
-/* Tokens do padrão layout-3d. Paleta sugerida da skill (o projeto ainda não tinha cores).
+/* Visual "app de corretora" (aprovado pelo Elias em 22/11/2026): sempre escuro,
+   cartões planos em grafite e um único destaque amarelo.
    Verde = alta, vermelho = queda (PROJETO.md, seção 2). */
 :root {
-  --cor-fundo: #0b1020;
-  --cor-superficie: #141a2e;
-  --cor-superficie-2: #1c2440;
-  --cor-texto: #eef1fa;
-  --cor-texto-suave: #a3abc4;
-  --cor-primaria: #ff7a1a;
-  --cor-primaria-escura: #c85a08;
-  --cor-alta: #2ecc8f;
-  --cor-queda: #ff5d6c;
+  color-scheme: dark;
+  accent-color: #f0b90b; /* rádios e caixas de seleção no amarelo */
 
-  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.2);
-  --sombra-2: 0 4px 8px rgb(0 0 0 / 0.3), 0 12px 24px rgb(0 0 0 / 0.25);
-  --sombra-3: 0 10px 20px rgb(0 0 0 / 0.35), 0 30px 60px rgb(0 0 0 / 0.35);
-  --brilho-topo: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --cor-fundo: #14161b;
+  --cor-superficie: #1e2329;
+  --cor-superficie-2: #2b3139;
+  --cor-texto: #eaecef;
+  --cor-texto-suave: #929aa5;
+  --cor-primaria: #f0b90b;
+  --cor-primaria-escura: #c99400;
+  --cor-sobre-primaria: #181a20;
+  --cor-alta: #2ebd85;
+  --cor-queda: #f6465d;
+
+  /* Mantidos para estilos antigos; no visual plano quase não aparecem. */
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.25);
+  --sombra-2: 0 2px 8px rgb(0 0 0 / 0.25);
+  --sombra-3: 0 8px 24px rgb(0 0 0 / 0.35);
+  --brilho-topo: inset 0 0 0 transparent;
   --borda: rgb(255 255 255 / 0.06);
 
-  --raio: 16px;
-  --raio-pequeno: 10px;
-  --transicao: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --cor-fundo: #f3f5fb;
-    --cor-superficie: #ffffff;
-    --cor-superficie-2: #ffffff;
-    --cor-texto: #141a2e;
-    --cor-texto-suave: #4b5470;
-    --cor-primaria: #c2560a;
-    --cor-primaria-escura: #8f3f06;
-    --cor-alta: #0f7a52;
-    --cor-queda: #c62839;
-    --sombra-1: 0 1px 2px rgb(20 26 46 / 0.08), 0 2px 6px rgb(20 26 46 / 0.06);
-    --sombra-2: 0 4px 8px rgb(20 26 46 / 0.08), 0 12px 24px rgb(20 26 46 / 0.08);
-    --sombra-3: 0 10px 20px rgb(20 26 46 / 0.1), 0 30px 60px rgb(20 26 46 / 0.12);
-    --brilho-topo: inset 0 1px 0 rgb(255 255 255 / 0.6);
-    --borda: rgb(20 26 46 / 0.08);
-  }
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --transicao: 150ms ease;
+  --altura-menu-baixo: 64px;
 }
 
 @theme inline {
   --color-fundo: var(--cor-fundo);
   --color-superficie: var(--cor-superficie);
+  --color-superficie-2: var(--cor-superficie-2);
   --color-texto: var(--cor-texto);
   --color-texto-suave: var(--cor-texto-suave);
   --color-primaria: var(--cor-primaria);
@@ -56,87 +45,186 @@
 }
 
 body {
-  background:
-    radial-gradient(ellipse at top, rgb(255 122 26 / 0.08), transparent 60%),
-    var(--cor-fundo);
+  background: var(--cor-fundo);
   color: var(--cor-texto);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* No celular o menu fica fixo embaixo: o conteúdo não pode ficar escondido atrás dele. */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(var(--altura-menu-baixo) + env(safe-area-inset-bottom));
+  }
+}
+
 :focus-visible {
-  outline: 3px solid var(--cor-primaria);
+  outline: 2px solid var(--cor-primaria);
   outline-offset: 2px;
 }
 
-.card-3d {
-  background: linear-gradient(180deg, var(--cor-superficie-2), var(--cor-superficie));
+/* Cartão: plano, um tom acima do fundo. (Nome mantido para não mexer em todas as telas.) */
+.card-3d,
+.vidro {
+  background: var(--cor-superficie);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  box-shadow: var(--sombra-2), var(--brilho-topo);
 }
 
+/* Botão principal: amarelo com texto escuro, afunda 1px ao tocar. */
 .botao-3d {
   background: var(--cor-primaria);
-  color: #fff;
+  color: var(--cor-sobre-primaria);
   font-weight: 700;
   border-radius: var(--raio-pequeno);
   padding: 0.75rem 1.25rem;
   min-height: 48px;
-  box-shadow: 0 5px 0 var(--cor-primaria-escura), var(--sombra-1);
-  transition: transform 80ms, box-shadow 80ms;
+  transition: transform 80ms, background var(--transicao);
+}
+.botao-3d:hover {
+  background: #fcd535;
 }
 .botao-3d:active {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 var(--cor-primaria-escura), var(--sombra-1);
+  transform: translateY(1px);
+  background: var(--cor-primaria-escura);
 }
 .botao-3d:disabled {
   opacity: 0.6;
 }
 
-/* Campo de texto: afundado na superfície. */
+/* Campo de texto. */
 .campo-3d {
   min-height: 48px;
   padding: 0.75rem 1rem;
   border-radius: var(--raio-pequeno);
-  background: var(--cor-fundo);
+  background: var(--cor-superficie-2);
   color: var(--cor-texto);
-  border: 1px solid var(--borda);
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);
+  border: 1px solid transparent;
   font-size: 1rem; /* 16px: o iPhone não dá zoom ao tocar */
+  transition: border-color var(--transicao);
+}
+.campo-3d:hover {
+  border-color: rgb(255 255 255 / 0.12);
+}
+.campo-3d:focus {
+  border-color: var(--cor-primaria);
+  outline: none;
 }
 .campo-3d[aria-invalid="true"] {
   border-color: var(--cor-queda);
 }
 
-/* Aba: em relevo quando livre, afundada na cor primária quando escolhida. */
+/* Chip / botão secundário cinza. Escolhido = contorno amarelo. */
 .aba-3d {
-  min-height: 44px;
-  min-width: 72px;
-  padding: 0.5rem 1rem;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--raio-pequeno);
-  font-weight: 700;
-  color: var(--cor-texto-suave);
-  background: linear-gradient(180deg, var(--cor-superficie-2), var(--cor-superficie));
-  border: 1px solid var(--borda);
-  box-shadow: 0 4px 0 var(--borda), var(--sombra-1), var(--brilho-topo);
-  transition: transform 80ms, box-shadow 80ms, background var(--transicao);
+  font-weight: 600;
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+  border: 1px solid transparent;
+  transition: transform 80ms, background var(--transicao), border-color var(--transicao);
+}
+.aba-3d:hover {
+  background: #363c45;
 }
 .aba-3d:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 var(--borda), var(--sombra-1);
+  transform: translateY(1px);
+}
+.aba-3d:disabled {
+  opacity: 0.6;
 }
 .aba-3d[aria-selected="true"],
 .aba-3d[aria-current="page"] {
-  color: #fff;
-  background: var(--cor-primaria);
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--cor-primaria-escura), inset 0 2px 6px rgb(0 0 0 / 0.25);
+  color: var(--cor-primaria);
+  background: color-mix(in srgb, var(--cor-primaria) 12%, transparent);
+  border-color: var(--cor-primaria);
 }
 
-.vidro {
-  background: color-mix(in srgb, var(--cor-superficie) 60%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid var(--borda);
+/* Aba de texto (como "Favoritos / Em alta" das corretoras): a escolhida fica branca e sublinhada. */
+.aba-texto {
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+.aba-texto:hover {
+  color: var(--cor-texto);
+}
+.aba-texto[aria-selected="true"] {
+  color: var(--cor-texto);
+  border-bottom-color: var(--cor-primaria);
+}
+
+/* Menu principal: em cima no computador, fixo embaixo com ícones no celular. */
+.menu-principal {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--borda);
+}
+.menu-principal ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--altura-menu-baixo);
+}
+.item-menu {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  transition: color var(--transicao);
+}
+.item-menu[aria-current="page"] {
+  color: var(--cor-primaria);
+}
+@media (min-width: 640px) {
+  .menu-principal {
+    position: static;
+    padding: 0;
+    background: transparent;
+    border-top: 0;
+    border-bottom: 1px solid var(--borda);
+  }
+  .menu-principal ul {
+    display: flex;
+    gap: 1.5rem;
+    height: auto;
+  }
+  .item-menu {
+    flex-direction: row;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.95rem;
+    border-bottom: 2px solid transparent;
+  }
+  .item-menu:hover {
+    color: var(--cor-texto);
+  }
+  .item-menu[aria-current="page"] {
+    color: var(--cor-texto);
+    border-bottom-color: var(--cor-primaria);
+  }
+}
+
+/* Etiqueta de variação preenchida (verde/vermelha), à direita da linha da moeda. */
+.etiqueta-variacao {
+  display: inline-flex;
+  min-width: 5.5rem;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #0b0e11;
 }
 
 @media (prefers-reduced-motion: reduce) {

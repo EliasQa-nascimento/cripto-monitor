@@ -25,6 +25,8 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 9 | Alertas mais frequentes: agendador externo grátis (ex.: cron-job.org) chamando uma rota só de verificação de alertas a cada 15 min | Alertas mais perto do tempo real (hoje: 9h + uso do app) | P | Média |
 | 10 | Reativar um alerta já disparado com um toque | Não precisar criar de novo | P | Baixa |
 | 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
+| 11 | Medidor "Medo e Ganância" (Fear & Greed) no Início, com dado de uma API pública (ex.: alternative.me) | Termômetro do mercado, como nos apps de corretora | M | Média |
+| 12 | Mini gráfico (sparkline) de 24h em cada moeda e no resumo da carteira (klines da Binance) | Ver a tendência sem abrir outro app | M | Média |
 
 ## Dívida técnica
 

@@ -21,17 +21,19 @@ Fluxo de cada etapa: **explica → Elias aprova → executa → mostra como test
 
 ## Estado
 
-### 22/11/2026 noite: HYPER → HYPE feita; próximo = novo layout "estilo corretora"
-**HYPE:** branch `feat/hype` (moedas.ts, seed, docs). Banco de produção já trocado pelo Elias (HYPE ativa, HYPER inativa, 0 operações/alertas na HYPER). Falta: merge na `main` + push (com ok do Elias) + E2E em produção.
-**Telegram:** confirmado pelo Elias (resumo chegou).
+### 22/11/2026 noite: HYPE e layout "estilo corretora" publicados
+**HYPE:** no ar (banco de produção trocado pelo Elias; 33/33 E2E em produção). **Telegram:** confirmado.
 
-**Próximo: layout estilo app de corretora (aprovado pelo Elias, branch `feat/layout-corretora`):**
+**Layout estilo app de corretora (publicado, branch `feat/layout-corretora`):**
 - Sempre escuro (tirar o modo claro). Fundo grafite ~`#181a20`, cartões ~`#1e2329`, destaque amarelo ~`#f0b90b` com texto preto nos botões; verde/vermelho seguem para alta/queda. Visual plano (sem sombra 3D pesada), botão com leve afundar.
 - Início: ranking em tabela (preço US$ em negrito + R$ embaixo em cinza, variação em etiqueta preenchida verde/vermelha); abas em texto.
 - Carteira: total grande no topo + lucro colorido embaixo; botão amarelo "Nova operação".
 - Celular: menu fixo embaixo com ícones (Início, Carteira, Especialistas, Alertas); computador: em cima.
 - Sem logo/nome/identidade da Binance, só o estilo. Só visual; E2E tem que continuar passando. Mostrar na 3010 antes de publicar.
-- Fear & Greed e mini gráfico: ficam para depois → anotar no `docs/MANUAL-DE-MELHORIAS.md`.
+- Fear & Greed e mini gráfico: anotados no `docs/MANUAL-DE-MELHORIAS.md` (itens 11 e 12).
+- Login: fundo `components/FundoMercado.tsx` (velas SVG com semente fixa + moedas douradas, CSS inline em `<style>`) e título "Suas criptos em US$ e R$".
+- Classes: `card-3d`/`vidro` = cartão plano; `aba-3d` = chip/botão cinza; `aba-texto` = aba sublinhada; `menu-principal`/`item-menu` = menu (embaixo no celular); `etiqueta-variacao`. Variacao tem `estilo="etiqueta" | "texto"`.
+- Pegadinha: o `next dev` às vezes serve CSS velho do `globals.css`; reiniciar o dev se uma classe nova não aparecer.
 
 **Publicado:** https://cripto-monitor-eta.vercel.app (Vercel, `gru1`). Repositório privado `github.com/EliasQa-nascimento/cripto-monitor`. **Push na `main` publica sozinho**: só fazer merge na `main` com testes verdes e com aprovação do Elias. Novas etapas: branch `feat/...` a partir da `main`.
 Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright test`.

@@ -3,15 +3,18 @@ import { formatarPercentual } from "@/lib/formatar";
 type Props = {
   rotulo: string;
   valor: number | null;
-  /** Deixa o selo maior (usado na janela que está ordenando o ranking). */
-  destaque?: boolean;
+  /**
+   * "etiqueta": bloco preenchido verde/vermelho (a janela que ordena o ranking).
+   * "texto": linha pequena colorida (a outra janela).
+   */
+  estilo?: "etiqueta" | "texto";
 };
 
-/** Selo de variação: verde com ▲ para alta, vermelho com ▼ para queda (F1). */
-export function Variacao({ rotulo, valor, destaque = false }: Props) {
+/** Variação: verde com ▲ para alta, vermelho com ▼ para queda (F1). */
+export function Variacao({ rotulo, valor, estilo = "texto" }: Props) {
   if (valor === null) {
     return (
-      <span className="text-sm text-texto-suave" data-variacao={rotulo}>
+      <span className="text-xs text-texto-suave" data-variacao={rotulo}>
         {rotulo}: sem dado
       </span>
     );
@@ -20,22 +23,31 @@ export function Variacao({ rotulo, valor, destaque = false }: Props) {
   const alta = valor > 0;
   const queda = valor < 0;
   const seta = alta ? "▲" : queda ? "▼" : "•";
-  const cor = alta ? "text-alta" : queda ? "text-queda" : "text-texto-suave";
-  const fundo = alta
-    ? "color-mix(in srgb, var(--cor-alta) 14%, transparent)"
-    : queda
-      ? "color-mix(in srgb, var(--cor-queda) 14%, transparent)"
-      : "transparent";
+  const rotuloAcessivel = `Variação em ${rotulo}: ${formatarPercentual(valor)}`;
 
+  if (estilo === "etiqueta") {
+    const fundo = alta ? "bg-alta" : queda ? "bg-queda" : "bg-superficie-2 !text-texto";
+    return (
+      <span
+        className={`etiqueta-variacao text-sm ${fundo}`}
+        data-variacao={rotulo}
+        data-valor={valor.toFixed(4)}
+        aria-label={rotuloAcessivel}
+      >
+        {formatarPercentual(valor)}
+      </span>
+    );
+  }
+
+  const cor = alta ? "text-alta" : queda ? "text-queda" : "text-texto-suave";
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold tabular-nums ${cor} ${destaque ? "text-base" : "text-sm"}`}
-      style={{ background: fundo }}
+      className={`inline-flex items-center gap-1 text-xs font-semibold tabular-nums ${cor}`}
       data-variacao={rotulo}
       data-valor={valor.toFixed(4)}
-      aria-label={`Variação em ${rotulo}: ${formatarPercentual(valor)}`}
+      aria-label={rotuloAcessivel}
     >
-      <span className="text-xs font-normal text-texto-suave">{rotulo}</span>
+      <span className="font-normal text-texto-suave">{rotulo}</span>
       <span aria-hidden="true">{seta}</span>
       {formatarPercentual(valor)}
     </span>

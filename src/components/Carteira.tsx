@@ -86,32 +86,26 @@ export async function Carteira() {
         </p>
       )}
 
-      <section aria-labelledby="titulo-resumo" className="vidro rounded-xl p-4 sm:p-6">
-        <h2 id="titulo-resumo" className="text-lg font-bold">
-          Resumo da carteira
+      <section aria-labelledby="titulo-resumo" className="card-3d p-4 sm:p-6">
+        <h2 id="titulo-resumo" className="text-sm text-texto-suave">
+          Resumo da carteira · valor atual (US$)
         </h2>
-        <dl className="mt-3 grid gap-4 sm:grid-cols-3">
-          <div>
-            <dt className="text-sm text-texto-suave">Investido</dt>
-            <dd className="text-2xl font-bold tabular-nums" data-testid="resumo-investido">
-              {formatarUsd(resumo.custoUsd)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-texto-suave">Valor atual</dt>
-            <dd className="text-2xl font-bold tabular-nums">
-              {resumo.valorAtualUsd === null ? "—" : formatarUsd(resumo.valorAtualUsd)}
-            </dd>
-            {resumo.valorAtualBrl !== null && (
-              <dd className="text-sm text-texto-suave tabular-nums">{formatarBrl(resumo.valorAtualBrl)}</dd>
-            )}
-          </div>
-          <div>
-            <dt className="text-sm text-texto-suave">Lucro / prejuízo</dt>
-            <dd className="text-xl">
-              <Lucro usd={resumo.lucroUsd} pct={resumo.lucroPct} testId="resumo-lucro" />
-            </dd>
-          </div>
+        <dl className="mt-1 flex flex-col gap-1">
+          <dt className="sr-only">Valor atual</dt>
+          <dd className="text-4xl font-bold tabular-nums sm:text-5xl">
+            {resumo.valorAtualUsd === null ? "—" : formatarUsd(resumo.valorAtualUsd)}
+          </dd>
+          {resumo.valorAtualBrl !== null && (
+            <dd className="text-sm text-texto-suave tabular-nums">≈ {formatarBrl(resumo.valorAtualBrl)}</dd>
+          )}
+          <dt className="mt-2 text-xs text-texto-suave">Lucro / prejuízo</dt>
+          <dd className="text-sm">
+            <Lucro usd={resumo.lucroUsd} pct={resumo.lucroPct} testId="resumo-lucro" />
+          </dd>
+          <dt className="mt-2 text-xs text-texto-suave">Investido</dt>
+          <dd className="text-sm font-semibold tabular-nums" data-testid="resumo-investido">
+            {formatarUsd(resumo.custoUsd)}
+          </dd>
         </dl>
       </section>
 
@@ -197,7 +191,7 @@ export async function Carteira() {
 export function CarteiraCarregando() {
   return (
     <div aria-busy="true" aria-label="Carregando carteira" className="mt-6 flex flex-col gap-8">
-      <div className="vidro h-32 rounded-xl" />
+      <div className="card-3d h-40" />
       <div className="card-3d h-80 opacity-70" />
     </div>
   );

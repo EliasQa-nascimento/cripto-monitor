@@ -26,12 +26,12 @@ export function RankingCotacoes({ cotacoes, avisos }: Props) {
   }
 
   return (
-    <section className="mt-6" aria-labelledby="titulo-ranking">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="titulo-ranking" className="text-xl font-bold">
+    <section className="card-3d mt-4 overflow-hidden" aria-labelledby="titulo-ranking">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-[var(--borda)] px-3 sm:px-4">
+        <h2 id="titulo-ranking" className="py-3 text-base font-bold">
           Ranking por variação
         </h2>
-        <div role="tablist" aria-label="Janela do ranking" className="flex gap-3">
+        <div role="tablist" aria-label="Janela do ranking" className="flex gap-5">
           {JANELAS.map((j) => (
             <button
               key={j}
@@ -40,7 +40,7 @@ export function RankingCotacoes({ cotacoes, avisos }: Props) {
               id={`aba-${j}`}
               aria-selected={j === janela}
               aria-controls="lista-ranking"
-              className="aba-3d"
+              className="aba-texto"
               onClick={() => escolher(j)}
             >
               {j}
@@ -49,13 +49,16 @@ export function RankingCotacoes({ cotacoes, avisos }: Props) {
         </div>
       </div>
 
-      <ul
-        id="lista-ranking"
-        role="tabpanel"
-        aria-labelledby={`aba-${janela}`}
-        className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        data-janela={janela}
+      <div
+        aria-hidden="true"
+        className="grid grid-cols-[minmax(0,1fr)_auto_5.5rem] gap-x-3 px-3 pt-3 pb-1 text-xs text-texto-suave sm:px-4"
       >
+        <span>Moeda</span>
+        <span className="text-right">Preço</span>
+        <span className="text-right">Var. {janela}</span>
+      </div>
+
+      <ul id="lista-ranking" role="tabpanel" aria-labelledby={`aba-${janela}`} data-janela={janela}>
         {ranking.map((c, i) => (
           <CartaoMoeda
             key={c.simbolo}

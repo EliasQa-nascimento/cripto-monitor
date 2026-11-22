@@ -32,12 +32,15 @@ export async function ListaCotacoes() {
   const { dados } = estado;
   return (
     <>
-      <div className="vidro mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl px-4 py-3 text-sm">
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-texto-suave">
         <span>
-          Atualizado em <strong data-testid="atualizado-em">{formatarHorario(dados.atualizadoEm)}</strong>
+          Atualizado em{" "}
+          <strong className="text-texto" data-testid="atualizado-em">
+            {formatarHorario(dados.atualizadoEm)}
+          </strong>
         </span>
         <span>
-          Dólar: <strong className="tabular-nums">{formatarBrl(dados.cambio.usdBrl)}</strong>
+          Dólar: <strong className="text-texto tabular-nums">{formatarBrl(dados.cambio.usdBrl)}</strong>
           {dados.cambio.origem === "binance-usdtbrl" && " (aprox. pelo USDT)"}
           {dados.cambio.origem === "banco" && " (último salvo)"}
         </span>
@@ -66,11 +69,14 @@ export async function ListaCotacoes() {
 export function ListaCotacoesCarregando() {
   return (
     <div aria-busy="true" aria-label="Carregando cotações">
-      <div className="vidro mt-6 h-11 rounded-xl" />
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 h-10" />
+      <ul className="card-3d mt-4 overflow-hidden pt-12">
         {MOEDAS.map((m) => (
-          <li key={m.simbolo} className="card-3d flex h-44 flex-col gap-2 p-4 opacity-70">
-            <span className="font-mono text-lg font-bold">{m.simbolo}</span>
+          <li
+            key={m.simbolo}
+            className="flex h-16 items-center justify-between border-b border-[var(--borda)] px-4 opacity-70 last:border-b-0"
+          >
+            <span className="font-bold">{m.simbolo}</span>
             <span className="text-sm text-texto-suave">carregando…</span>
           </li>
         ))}
