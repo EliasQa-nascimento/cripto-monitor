@@ -6,6 +6,9 @@ export const ROTA_INICIAL = "/";
 /** Páginas que abrem sem login. */
 const ROTAS_PUBLICAS = [ROTA_LOGIN];
 
+/** Rotas que o proxy não redireciona: têm proteção própria (ex.: cron com CRON_SECRET). */
+const ROTAS_COM_PROTECAO_PROPRIA = ["/api/cron"];
+
 function ehPublica(caminho: string): boolean {
   return ROTAS_PUBLICAS.some((r) => caminho === r || caminho.startsWith(`${r}/`));
 }
@@ -32,6 +35,9 @@ export function decidirRedirecionamento(
   busca: string,
   logado: boolean,
 ): string | null {
+  if (ROTAS_COM_PROTECAO_PROPRIA.some((r) => caminho === r || caminho.startsWith(`${r}/`))) {
+    return null;
+  }
   const publica = ehPublica(caminho);
   if (!logado && !publica) {
     const destino = caminho + busca;

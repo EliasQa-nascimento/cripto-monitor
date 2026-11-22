@@ -1,8 +1,9 @@
 import { connection } from "next/server";
 import { obterUsuario } from "@/lib/auth";
-import { obterCotacoes } from "@/lib/obter-cotacoes";
+import { obterCotacoesDoServidor } from "@/lib/cotacoes-servidor";
 import { formatarBrl, formatarHorario } from "@/lib/formatar";
 import { MOEDAS } from "@/lib/moedas";
+import { BotaoAtualizar } from "./BotaoAtualizar";
 import { RankingCotacoes } from "./RankingCotacoes";
 
 const AVISOS = Object.fromEntries(MOEDAS.map((m) => [m.simbolo, m.aConfirmar]));
@@ -12,15 +13,18 @@ export async function ListaCotacoes() {
   // Cotação muda a cada segundo: buscar sempre na hora do acesso.
   await connection();
   await obterUsuario(); // 2ª trava: sem login não mostra nada (F3).
-  const estado = await obterCotacoes();
+  const estado = await obterCotacoesDoServidor();
 
   if (estado.tipo === "erro") {
     return (
       <section role="alert" className="card-3d mt-6 p-4">
         <h2 className="text-lg font-semibold text-queda">Não foi possível carregar as cotações</h2>
         <p className="mt-1 text-texto-suave">
-          A Binance ou a cotação do dólar não responderam. Tente recarregar a página em instantes.
+          A Binance ou a cotação do dólar não responderam. Tente de novo em instantes.
         </p>
+        <div className="mt-3 flex">
+          <BotaoAtualizar />
+        </div>
       </section>
     );
   }
@@ -30,12 +34,14 @@ export async function ListaCotacoes() {
     <>
       <div className="vidro mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl px-4 py-3 text-sm">
         <span>
-          Atualizado em <strong>{formatarHorario(dados.atualizadoEm)}</strong>
+          Atualizado em <strong data-testid="atualizado-em">{formatarHorario(dados.atualizadoEm)}</strong>
         </span>
         <span>
           Dólar: <strong className="tabular-nums">{formatarBrl(dados.cambio.usdBrl)}</strong>
           {dados.cambio.origem === "binance-usdtbrl" && " (aprox. pelo USDT)"}
+          {dados.cambio.origem === "banco" && " (último salvo)"}
         </span>
+        <BotaoAtualizar />
       </div>
 
       {estado.tipo === "desatualizado" && (

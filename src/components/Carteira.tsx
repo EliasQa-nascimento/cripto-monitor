@@ -8,7 +8,7 @@ import {
   formatarQuantidade,
   formatarUsd,
 } from "@/lib/formatar";
-import { obterCotacoes } from "@/lib/obter-cotacoes";
+import { obterCotacoesDoServidor } from "@/lib/cotacoes-servidor";
 import { BotaoExcluirOperacao } from "./BotaoExcluirOperacao";
 import { FormOperacao } from "./FormOperacao";
 
@@ -69,7 +69,7 @@ function CartaoPosicao({ p }: { p: Posicao }) {
 /** Conteúdo da carteira: lê sessão, banco e cotações, então fica dentro de <Suspense>. */
 export async function Carteira() {
   await connection();
-  const [operacoes, cotacoes] = await Promise.all([listarOperacoes(), obterCotacoes()]);
+  const [operacoes, cotacoes] = await Promise.all([listarOperacoes(), obterCotacoesDoServidor()]);
 
   const dados = cotacoes.tipo === "erro" ? null : cotacoes.dados;
   const precos = new Map(dados?.cotacoes.map((c) => [c.simbolo, c.precoUsd]) ?? []);

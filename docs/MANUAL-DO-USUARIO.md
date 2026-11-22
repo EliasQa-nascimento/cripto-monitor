@@ -43,7 +43,9 @@ Depois de entrar, você vê o painel.
   - o **volume** negociado em 24h, no canto;
   - os selos de variação: **verde com ▲** quando subiu, **vermelho com ▼** quando caiu.
 
-**Dica:** para ver os preços mais novos, é só recarregar a página (F5 ou puxar a tela para baixo no celular).
+**Dica:** para ver os preços mais novos, toque em **↻ Atualizar agora**, na barra de informações. O horário de "Atualizado em" muda na hora.
+
+Todo dia às **9h** o app também guarda sozinho um "retrato" dos preços, que vai servir para o resumo diário.
 
 ## Ranking (abas 4h e 24h)
 
@@ -100,7 +102,7 @@ O USDT é feito para valer cerca de US$ 1. No fim de semana, a cotação do dól
 Ainda falta confirmar se a moeda certa é a HYPER (Hyperlane) ou a HYPE (Hyperliquid). Quando o Carlos confirmar, o aviso sai.
 
 **4. De quanto em quanto tempo os preços mudam?**
-Cada vez que você abre ou recarrega a página, o app busca os preços na hora. A atualização automática às 9h vem numa próxima versão.
+Cada vez que você abre a página ou toca em **Atualizar agora**, o app busca os preços na hora. Às 9h ele também guarda um retrato do dia sozinho.
 
 **5. Aparece "sem dado" num selo. O que é?**
 A Binance não mandou a variação daquela moeda naquele momento. A moeda vai para o fim do ranking até o dado voltar.
@@ -119,7 +121,7 @@ Sim. Abra https://cripto-monitor-eta.vercel.app no navegador do celular: a tela 
 | O lucro aparece como "sem cotação" | A Binance não respondeu agora. Recarregue a página em instantes. |
 | Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
 | "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
-| "⚠️ Dados podem estar desatualizados" | A última busca falhou e o app mostra os últimos preços que conseguiu, com o horário deles. |
+| "⚠️ Dados podem estar desatualizados" | A Binance não respondeu, e o app mostra os últimos preços que guardou, com o horário deles. Toque em **Atualizar agora** daqui a pouco. |
 | A página não abre | Confira a internet e se o endereço é exatamente `cripto-monitor-eta.vercel.app`. Se continuar, avise o Elias. |
 | Apareceu uma tela de login **da Vercel** | Você abriu um endereço interno. Use `https://cripto-monitor-eta.vercel.app`. |
 

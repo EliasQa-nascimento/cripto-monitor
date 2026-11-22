@@ -7,7 +7,7 @@
 
 | Descrição | Gravidade | Como reproduzir |
 |---|---|---|
-| Aviso "dados desatualizados" só funciona enquanto o servidor estiver ligado: a última cotação boa fica na memória | Média | Reiniciar o servidor com a Binance fora do ar: aparece "Não foi possível carregar" em vez dos últimos dados. Correção prevista na Etapa 7 (gravar em `cotacoes_atuais`) |
+| Nenhum bug conhecido no momento | — | — |
 
 Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana porque a AwesomeAPI para na sexta.
 
@@ -19,7 +19,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 2 | Cadastrar o endereço publicado no Supabase (Authentication → URL Configuration → Site URL) | Necessário para e-mails de "esqueci a senha" (melhoria 3) | P | Média |
 | 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
 | 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
-| 5 | Indicador de carregamento ao trocar de página e "Atualizar agora" (Etapa 7) | Saber que está buscando | P | Média |
+| 5 | Gráfico com o histórico das 9h (`cotacoes_diarias`) | Ver a evolução de cada moeda | M | Baixa |
 | 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
 
 ## Dívida técnica
@@ -45,7 +45,8 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 - ✅ Duas travas de login (proxy + servidor) e RLS no banco. O isolamento entre Elias e Carlos é testado em `tests/db/banco.test.ts`.
 - ✅ Cadastro público desligado no Supabase; mensagem de erro de login que não revela e-mails; redirecionamento pós-login só para caminhos internos.
 - ✅ `.env.local` e a sessão salva dos testes (`playwright/.auth/`) estão no `.gitignore`.
-- ⚠️ `SUPABASE_SERVICE_ROLE_KEY` ignora o RLS: nunca usar fora do servidor (só a partir da Etapa 7).
+- ⚠️ `SUPABASE_SERVICE_ROLE_KEY` ignora o RLS: usada só em `src/lib/supabase/admin.ts`, protegido por `server-only`, e só para gravar cotações.
+- ✅ Rota `/api/cron` protegida por `CRON_SECRET` (48 caracteres, comparação em tempo constante).
 - ✅ Revisão de segurança antes do 1º deploy (22/11/2026): nenhum segredo no código nem no histórico do Git, 0 vulnerabilidades no `npm audit`, sem `dangerouslySetInnerHTML`, logs sem dados pessoais.
 - ✅ Cabeçalhos de segurança em `next.config.ts`: CSP parcial (`frame-ancestors 'none'`, `base-uri`, `form-action`, `object-src`), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS.
 - ✅ Região da Vercel fixada em São Paulo (`gru1`, em `vercel.json`), porque a Binance bloqueia os EUA.
@@ -65,4 +66,5 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
 | 22/11/2026 | Revisão de segurança, cabeçalhos de segurança e região São Paulo |
 | 22/11/2026 | Branches juntados na `main`, repositório privado no GitHub e **1º deploy na Vercel**: 19/19 E2E passando em produção |
+| 22/11/2026 | Etapa 7: botão "Atualizar agora", cron das 9h com retrato diário e reserva de cotações no banco (corrige o bug do aviso "desatualizado" só em memória) |
 | 22/11/2026 | Etapa 5: carteira (registrar compra/venda, preço médio, lucro realizado e não realizado, excluir com confirmação) e menu Painel/Carteira |

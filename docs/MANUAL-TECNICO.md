@@ -95,9 +95,9 @@ No PowerShell do Elias use `npm.cmd`/`npx.cmd`, porque o `npm.ps1` é bloqueado.
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → *API URL* (terminando em `.supabase.co`, **sem** `/rest/v1`) | Login e banco |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys → *publishable* | Login e banco (o RLS protege) |
-| `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Etapa 7 (cron) |
+| `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Gravar cotações (reserva e cron) |
 | `TELEGRAM_BOT_TOKEN` | @BotFather | Etapa 8 |
-| `CRON_SECRET` | texto longo aleatório | Etapa 7 |
+| `CRON_SECRET` | texto longo aleatório (mínimo 16; o nosso tem 48) | Senha da rota `/api/cron`. A Vercel envia sozinha no cron |
 | `E2E_EMAIL` / `E2E_SENHA` | um dos 2 usuários | Só os testes E2E |
 
 ## 6. Banco de dados
@@ -116,7 +116,9 @@ O detalhe completo (tabelas, regras e consultas) está em [supabase/COMO-USAR.md
 
 Regras no próprio banco: não deixa vender mais do que se tem, não aceita moeda fora da lista, ninguém troca o dono de um registro e visitante sem login não lê nada.
 
-**Hoje o app usa** `perfis` (nome no "Olá"), `operacoes` (carteira) e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
+**Reserva de cotações (F1):** a cada busca bem-sucedida, `obterCotacoesDoServidor()` (`src/lib/cotacoes-servidor.ts`) grava `cotacoes_atuais` com `after()`, no máximo 1 vez por minuto, sem atrasar a tela. Se a Binance cair: usa a memória; se o servidor reiniciou, lê `cotacoes_atuais` e mostra "dados podem estar desatualizados". As gravações usam `src/lib/supabase/admin.ts` (service_role, só no servidor).
+
+**Hoje o app usa** `perfis` (nome no "Olá"), `operacoes` (carteira), `cotacoes_atuais`, `cotacoes_diarias` e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
 
 ## 7. Rotas
 
@@ -126,6 +128,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `/carteira` | GET | Resumo, posição por moeda, formulário e lista de operações | Logado |
 | `registrarOperacao` (Server Action) | POST | `obterUsuario` → `validarOperacao` → insert em `operacoes` → `refresh()` | Logado (RLS: só o próprio) |
 | `excluirOperacao` (Server Action) | POST | `obterUsuario` → delete por `id` (UUID validado) → `refresh()` | Logado (RLS: só o próprio) |
+| `atualizarAgora` (Server Action) | POST | Botão "Atualizar agora": `obterUsuario` → `refresh()` (a tela busca as cotações de novo) | Logado |
+| `/api/cron` | GET | Tarefa das 9h: busca cotações, grava `cotacoes_diarias` (retrato do dia) e `cotacoes_atuais`. Agenda em `vercel.json` (`0 12 * * *` UTC = 9h de Brasília; no plano Hobby pode atrasar até ~1h) | Só com `Authorization: Bearer <CRON_SECRET>` (o proxy não redireciona esta rota) |
 | `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
 | `entrar` (Server Action) | POST | Valida os campos, chama `signInWithPassword`, redireciona para `destinoSeguro(proximo)` | Qualquer um |
 | `sair` (Server Action) | POST | `signOut({ scope: "local" })`: sai só deste aparelho | Logado |
@@ -136,8 +140,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 | Comando | O que roda | Quantos |
 |---|---|---|
-| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 99 |
-| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 25 |
+| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 113 |
+| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 29 |
 | `npm.cmd run lint` / `npx.cmd tsc --noEmit` / `npm.cmd run build` | Qualidade e build | — |
 
 | Arquivo | Cobre |
@@ -146,6 +150,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `unit/ranking.test.ts` | Ordem 4h/24h, negativos, empate por símbolo, `null` no fim |
 | `unit/carteira.test.ts` | Preço médio, venda e lucro realizado, prejuízo, arredondamento, sem cotação, leitura de "0,5"/"1.234,56", validação do formulário, fuso de Brasília |
 | `e2e/carteira.spec.ts` | Menu, validação, compra, venda sem saldo recusada pelo banco, excluir com confirmação. **Grava no Supabase real**: cada operação leva a marca `e2e-<projeto>-<hora>` na observação e é apagada no fim; desktop usa UNI e celular usa AAVE |
+| `unit/atualizacao.test.ts` | Senha do cron, cron livre do proxy, conversão para o banco, reserva quando a API cai |
+| `e2e/atualizacao.spec.ts` | Cron recusa sem senha; "Atualizar agora" mantém a tela e a aba |
 | `unit/rotas.test.ts` | Redirecionamento e destino seguro |
 | `unit/login.test.ts` | Validação dos campos e tradução dos erros do Supabase |
 | `unit/moedas.test.ts`, `unit/variacao.test.tsx` | Lista de moedas e selo verde/vermelho |
@@ -165,7 +171,8 @@ Sem `E2E_EMAIL`/`E2E_SENHA`, os testes que precisam de login são **pulados**, n
 | Repositório | `github.com/EliasQa-nascimento/cripto-monitor` (privado) |
 | Branch de produção | `main`: **todo push na `main` publica sozinho** |
 | Região | `gru1` (São Paulo), em `vercel.json`. A Binance bloqueia servidores dos EUA |
-| Variáveis na Vercel | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Production e Preview). A `SUPABASE_SERVICE_ROLE_KEY` entra só na Etapa 7 |
+| Variáveis na Vercel | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` (Production e Preview) |
+| Cron | `vercel.json` → `/api/cron` às 12:00 UTC (9h de Brasília). Ver execuções em Vercel → Settings → Cron Jobs |
 | Deployment Protection | Os endereços internos (`cripto-monitor-<hash>-eliasqa-nascimento.vercel.app`) pedem login da Vercel; o domínio público acima não |
 
 **Publicar uma mudança:** testes verdes → merge na `main` → `git push`. Para testar o site publicado:

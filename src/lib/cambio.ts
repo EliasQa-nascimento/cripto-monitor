@@ -6,7 +6,8 @@ export const AWESOME_URL = "https://economia.awesomeapi.com.br/json/last/USD-BRL
 export type Cambio = {
   /** Quantos reais vale 1 dólar. */
   usdBrl: number;
-  origem: "awesomeapi" | "binance-usdtbrl";
+  /** "banco" = câmbio salvo junto com a última cotação boa (reserva quando as APIs caem). */
+  origem: "awesomeapi" | "binance-usdtbrl" | "banco";
 };
 
 export function interpretarCambio(json: unknown): number {

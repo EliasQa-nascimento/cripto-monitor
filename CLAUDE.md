@@ -28,7 +28,9 @@ Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; n
 
 **Etapa 5 (Carteira) pronta** no branch `feat/carteira`: `src/lib/carteira.ts` (puro), `carteira-dados.ts`, `src/app/carteira/{page,acoes}.ts(x)`, `components/{Carteira,FormOperacao,BotaoExcluirOperacao,Cabecalho,Navegacao}.tsx`. 99 unit + 25 E2E. O E2E da carteira grava no Supabase real com marca `e2e-...` e apaga no fim.
 
-**Próximo:** publicar a Etapa 5 (merge `feat/carteira` → `main` + push, com ok do Elias). Depois, na ordem combinada para fechar hoje: Etapa 7 (atualização 9h + botão; persiste `cotacoes_atuais`), Etapa 6 (especialistas e anotações), Etapa 8 (Telegram).
+Etapa 5 publicada (25/25 E2E em produção). **Etapa 7 pronta** no branch `feat/atualizacao`: `/api/cron` (`CRON_SECRET`, `vercel.json` crons), `src/lib/{cron,cotacoes-reserva,cotacoes-banco,cotacoes-servidor}.ts`, `supabase/admin.ts` (service_role), botão `BotaoAtualizar`. 113 unit + 29 E2E. `CRON_SECRET` gerado no `.env.local`.
+
+**Próximo:** Elias cadastra `SUPABASE_SERVICE_ROLE_KEY` e `CRON_SECRET` na Vercel → merge `feat/atualizacao` → `main` + push → E2E em produção + chamar o cron de produção. Depois: Etapa 6 (especialistas e anotações), Etapa 8 (Telegram).
 
 **Pendente do Elias:**
 - Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.
