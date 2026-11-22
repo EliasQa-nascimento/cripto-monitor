@@ -1,6 +1,6 @@
 # Cripto Monitor — PROJETO.md
 
-> Status: **em andamento**. Etapas 1 a 4 concluídas e **publicadas** em 22/11/2026: https://cripto-monitor-eta.vercel.app Veja o andamento na seção 11.
+> Status: **em andamento**. Etapas 1 a 5 concluídas e **publicadas** em 22/11/2026: https://cripto-monitor-eta.vercel.app Veja o andamento na seção 11.
 
 ---
 
@@ -193,5 +193,6 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 | 2 — Cotações | ✅ Concluída (22/11/2026). Fallback F1 só em memória por enquanto; persistir em `cotacoes_atuais` na Etapa 7 |
 | 3 — Ranking | ✅ Concluída (22/11/2026). Abas 4h/24h, aba guardada na URL (`?janela=`) |
 | 4 — Login | ✅ Concluída (22/11/2026). Proxy + 2ª trava no servidor, `/login`, "Olá, nome", Sair só do aparelho. Manuais em `docs/` |
+| 5 — Carteira | ✅ Concluída (22/11/2026). `/carteira`, `src/lib/carteira.ts`, venda sem saldo barrada pelo banco |
 | 9 — Publicar (antecipada) | 🟡 1º deploy feito em 22/11/2026 (Vercel, região `gru1`, 19/19 E2E em produção). Falta ligar o cron, que depende da Etapa 7. Decisão do Elias: publicar já o que existe e subir as próximas etapas uma a uma |
 | Banco (todas as etapas) | ✅ SQL testado (PGlite) e rodado no Supabase (projeto `cripto-monitor`, São Paulo) em 22/11/2026 |

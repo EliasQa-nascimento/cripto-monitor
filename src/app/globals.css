@@ -125,7 +125,8 @@ body {
   transform: translateY(4px);
   box-shadow: 0 0 0 var(--borda), var(--sombra-1);
 }
-.aba-3d[aria-selected="true"] {
+.aba-3d[aria-selected="true"],
+.aba-3d[aria-current="page"] {
   color: #fff;
   background: var(--cor-primaria);
   transform: translateY(3px);

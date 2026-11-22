@@ -65,3 +65,4 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
 | 22/11/2026 | Revisão de segurança, cabeçalhos de segurança e região São Paulo |
 | 22/11/2026 | Branches juntados na `main`, repositório privado no GitHub e **1º deploy na Vercel**: 19/19 E2E passando em produção |
+| 22/11/2026 | Etapa 5: carteira (registrar compra/venda, preço médio, lucro realizado e não realizado, excluir com confirmação) e menu Painel/Carteira |

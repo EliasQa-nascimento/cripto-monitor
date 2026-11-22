@@ -116,13 +116,16 @@ O detalhe completo (tabelas, regras e consultas) está em [supabase/COMO-USAR.md
 
 Regras no próprio banco: não deixa vender mais do que se tem, não aceita moeda fora da lista, ninguém troca o dono de um registro e visitante sem login não lê nada.
 
-**Hoje o app usa** `perfis` (nome no "Olá") e o Auth. As outras tabelas já existem e entram nas Etapas 5 a 8.
+**Hoje o app usa** `perfis` (nome no "Olá"), `operacoes` (carteira) e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
 
 ## 7. Rotas
 
 | Caminho | Método | O que faz | Quem acessa |
 |---|---|---|---|
 | `/` | GET | Painel: saudação, cotações, ranking. `?janela=4h\|24h` escolhe a aba | Logado |
+| `/carteira` | GET | Resumo, posição por moeda, formulário e lista de operações | Logado |
+| `registrarOperacao` (Server Action) | POST | `obterUsuario` → `validarOperacao` → insert em `operacoes` → `refresh()` | Logado (RLS: só o próprio) |
+| `excluirOperacao` (Server Action) | POST | `obterUsuario` → delete por `id` (UUID validado) → `refresh()` | Logado (RLS: só o próprio) |
 | `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
 | `entrar` (Server Action) | POST | Valida os campos, chama `signInWithPassword`, redireciona para `destinoSeguro(proximo)` | Qualquer um |
 | `sair` (Server Action) | POST | `signOut({ scope: "local" })`: sai só deste aparelho | Logado |
@@ -133,14 +136,16 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 | Comando | O que roda | Quantos |
 |---|---|---|
-| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 65 |
-| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 19 |
+| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 99 |
+| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 25 |
 | `npm.cmd run lint` / `npx.cmd tsc --noEmit` / `npm.cmd run build` | Qualidade e build | — |
 
 | Arquivo | Cobre |
 |---|---|
 | `unit/cotacoes.test.ts` | Montagem de preço USD/BRL, variação, falhas da API, fallback |
 | `unit/ranking.test.ts` | Ordem 4h/24h, negativos, empate por símbolo, `null` no fim |
+| `unit/carteira.test.ts` | Preço médio, venda e lucro realizado, prejuízo, arredondamento, sem cotação, leitura de "0,5"/"1.234,56", validação do formulário, fuso de Brasília |
+| `e2e/carteira.spec.ts` | Menu, validação, compra, venda sem saldo recusada pelo banco, excluir com confirmação. **Grava no Supabase real**: cada operação leva a marca `e2e-<projeto>-<hora>` na observação e é apagada no fim; desktop usa UNI e celular usa AAVE |
 | `unit/rotas.test.ts` | Redirecionamento e destino seguro |
 | `unit/login.test.ts` | Validação dos campos e tradução dos erros do Supabase |
 | `unit/moedas.test.ts`, `unit/variacao.test.tsx` | Lista de moedas e selo verde/vermelho |

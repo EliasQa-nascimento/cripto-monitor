@@ -33,6 +33,17 @@ export function formatarPercentual(valor: number): string {
   return `${sinal}${valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 }
 
+/** Quantidade de moeda: até 8 casas, sem zeros inúteis ("0,5", "1.250", "0,00012345"). */
+export function formatarQuantidade(valor: number): string {
+  return valor.toLocaleString("pt-BR", { maximumFractionDigits: 8 });
+}
+
+/** "2026-11-20" → "20/11/2026" (sem fuso: é só a data digitada). */
+export function formatarData(iso: string): string {
+  const [a, m, d] = iso.split("-");
+  return `${d}/${m}/${a}`;
+}
+
 export function formatarCompacto(valor: number): string {
   return new Intl.NumberFormat("pt-BR", {
     notation: "compact",

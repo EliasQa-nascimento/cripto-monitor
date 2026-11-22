@@ -26,7 +26,9 @@ Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; n
 
 **Feito:** Etapas 1 a 4 + banco no Supabase (projeto `cripto-monitor`, São Paulo, 2 usuários, sign-up desligado) + 1º deploy (cabeçalhos de segurança, revisão `seguranca` ok). 65 testes unitários/banco + 19 E2E (local e produção) + lint + build passando. Detalhes em `docs/MANUAL-TECNICO.md`.
 
-**Próximo:** Etapa 5 (Carteira): `src/lib/carteira.ts` (preço médio, lucro/prejuízo, lógica pura), tela `/carteira` com formulário, usa a tabela `operacoes` e a visão `posicoes` que já existem. Explicar o plano e esperar aprovação.
+**Etapa 5 (Carteira) pronta** no branch `feat/carteira`: `src/lib/carteira.ts` (puro), `carteira-dados.ts`, `src/app/carteira/{page,acoes}.ts(x)`, `components/{Carteira,FormOperacao,BotaoExcluirOperacao,Cabecalho,Navegacao}.tsx`. 99 unit + 25 E2E. O E2E da carteira grava no Supabase real com marca `e2e-...` e apaga no fim.
+
+**Próximo:** publicar a Etapa 5 (merge `feat/carteira` → `main` + push, com ok do Elias). Depois, na ordem combinada para fechar hoje: Etapa 7 (atualização 9h + botão; persiste `cotacoes_atuais`), Etapa 6 (especialistas e anotações), Etapa 8 (Telegram).
 
 **Pendente do Elias:**
 - Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.

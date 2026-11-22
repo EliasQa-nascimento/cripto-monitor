@@ -56,6 +56,32 @@ As moedas aparecem em ordem, **da que mais subiu para a que mais caiu**.
 
 **Dica:** o app lembra a aba no endereço da página (`?janela=24h`). Se você salvar esse link nos favoritos ou mandar para alguém, ele abre direto na aba 24h.
 
+## Carteira
+
+Toque em **Carteira**, no menu do topo. Ali você registra o que comprou e vendeu, e o app calcula quanto você tem e se está no lucro.
+
+![Carteira](imagens/carteira.png)
+
+**Registrar uma compra ou venda:**
+1. Escolha **Compra** ou **Venda**.
+2. Escolha a **moeda** e a **data**.
+3. Digite a **quantidade** (pode usar vírgula: `0,5`).
+4. Digite o **preço por moeda em dólar** que você pagou ou recebeu. Se for o preço de agora, toque em **Usar preço atual**.
+5. Se quiser, escreva uma **observação** (ex.: "comprei na Binance").
+6. Toque em **Salvar operação**. Aparece "✓ Compra de BTC registrada."
+
+**O que aparece:**
+- **Resumo da carteira:** quanto você investiu, quanto vale hoje (em US$ e R$) e o lucro ou prejuízo, verde ▲ ou vermelho ▼.
+- **Por moeda:** quantidade, **preço médio**, preço atual, valor atual e lucro ou prejuízo de cada moeda.
+- **Operações:** a lista de tudo o que você registrou, da mais recente para a mais antiga.
+
+**Excluir uma operação errada:** toque em **Excluir** na operação e confirme. Os totais são recalculados na hora.
+
+**Bom saber:**
+- Só você vê a sua carteira. O Carlos não vê a sua, e você não vê a dele.
+- O app não deixa vender mais do que você tem. Também não deixa excluir uma compra se isso deixar uma venda "sem cobertura": exclua a venda antes.
+- O preço médio considera só as compras. Vender não muda o preço médio do que sobrou; o lucro das vendas aparece como "Já realizado nas vendas".
+
 ## Sair
 
 Toque em **Sair**, no canto de cima. Você volta para a tela de login.
@@ -65,7 +91,7 @@ Sair num aparelho **não** desconecta os outros: se você sair no computador, o 
 ## Perguntas frequentes
 
 **1. O Carlos consegue ver as minhas compras?**
-Não. Cada um vê só o que é seu, e isso é garantido pelo próprio banco de dados. (A carteira chega na próxima versão.)
+Não. Cada um vê só o que é seu, e isso é garantido pelo próprio banco de dados.
 
 **2. Por que o USDT aparece um pouco acima de US$ 1?**
 O USDT é feito para valer cerca de US$ 1. No fim de semana, a cotação do dólar usada pelo app fica parada desde sexta, então a conta pode dar US$ 1,02 ou 1,03. Não é erro.
@@ -88,6 +114,9 @@ Sim. Abra https://cripto-monitor-eta.vercel.app no navegador do celular: a tela 
 |---|---|
 | "E-mail ou senha incorretos." | Confira o e-mail (sem espaço no fim) e a senha. Por segurança, o app não diz qual dos dois está errado. |
 | "Muitas tentativas. Espere alguns minutos..." | Foram muitas tentativas seguidas. Espere uns minutos e tente de novo. |
+| "Você não tem X suficiente para essa venda" | A venda é maior do que as compras registradas daquela moeda. Confira se registrou todas as compras. |
+| "Não dá para excluir: suas vendas ficariam maiores que as compras" | Exclua primeiro a venda e depois a compra. |
+| O lucro aparece como "sem cotação" | A Binance não respondeu agora. Recarregue a página em instantes. |
 | Esqueci a senha | Peça ao Elias: ele troca a senha no painel do Supabase (Authentication → Users). |
 | "Não foi possível carregar as cotações" | A Binance ou a cotação do dólar não responderam. Espere um pouco e recarregue. |
 | "⚠️ Dados podem estar desatualizados" | A última busca falhou e o app mostra os últimos preços que conseguiu, com o horário deles. |
