@@ -25,13 +25,7 @@ export const MOEDAS: readonly Moeda[] = [
   { simbolo: "BNB", nome: "BNB", par: "BNBUSDT", cotacao: "USDT" },
   { simbolo: "AVAX", nome: "Avalanche", par: "AVAXUSDT", cotacao: "USDT" },
   { simbolo: "ZEC", nome: "Zcash", par: "ZECUSDT", cotacao: "USDT" },
-  {
-    simbolo: "HYPER",
-    nome: "Hyperlane",
-    par: "HYPERUSDT",
-    cotacao: "USDT",
-    aConfirmar: "HYPER (Hyperlane) ou HYPE (Hyperliquid)?",
-  },
+  { simbolo: "HYPE", nome: "Hyperliquid", par: "HYPEUSDT", cotacao: "USDT" },
   { simbolo: "UNI", nome: "Uniswap", par: "UNIUSDT", cotacao: "USDT" },
   { simbolo: "USDT", nome: "Tether", par: "USDTBRL", cotacao: "BRL" },
 ];

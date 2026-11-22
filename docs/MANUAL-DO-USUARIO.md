@@ -141,8 +141,8 @@ Não. Cada um vê só o que é seu, e isso é garantido pelo próprio banco de d
 **2. Por que o USDT aparece um pouco acima de US$ 1?**
 O USDT é feito para valer cerca de US$ 1. No fim de semana, a cotação do dólar usada pelo app fica parada desde sexta, então a conta pode dar US$ 1,02 ou 1,03. Não é erro.
 
-**3. Por que aparece "⚠️ A confirmar" na HYPER?**
-Ainda falta confirmar se a moeda certa é a HYPER (Hyperlane) ou a HYPE (Hyperliquid). Quando o Carlos confirmar, o aviso sai.
+**3. Onde foi parar a HYPER?**
+A moeda certa era a **HYPE (Hyperliquid)**, e ela entrou no lugar da HYPER (Hyperlane) em 22/11/2026. Para comprar, vender ou criar um alerta, escolha a HYPE.
 
 **4. De quanto em quanto tempo os preços mudam?**
 Cada vez que você abre a página ou toca em **Atualizar agora**, o app busca os preços na hora. Às 9h ele também guarda um retrato do dia sozinho.

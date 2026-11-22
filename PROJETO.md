@@ -32,7 +32,7 @@ Um mini sistema web para **duas pessoas** (Elias e Carlos) acompanharem uma list
 | 5 | BNB | BNBUSDT | |
 | 6 | AVAX | AVAXUSDT | Apareceu 2x na lista do Carlos |
 | 7 | ZEC | ZECUSDT | |
-| 8 | HYPER | HYPERUSDT (a confirmar) | **A confirmar:** HYPER (Hyperlane) ou HYPE (Hyperliquid)? |
+| 8 | HYPE | HYPEUSDT | Hyperliquid. Confirmada em 22/11/2026, no lugar da HYPER (Hyperlane) |
 | 9 | UNI | UNIUSDT | |
 | 10 | ? | — | **A confirmar:** o AVAX repetido era para ser outra moeda? |
 | + | USDT | USDTBRL | Mantida a pedido do Carlos; fica sempre perto de US$ 1 |
@@ -172,16 +172,16 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 |---|---|---|
 | **Binance bloqueia acessos dos EUA** (erro 451), e os servidores padrão da Vercel ficam nos EUA | Cotações não carregam em produção | Usar o endereço de dados públicos `data-api.binance.vision` e/ou fixar a região da função em São Paulo (`gru1`). Testar isso já na Etapa 2. |
 | **Cron grátis da Vercel roda só 1x por dia** e pode atrasar até ~1h | Alertas de preço só são verificados às 9h e quando alguém clica em "Atualizar agora", ou seja, não são em tempo real | Aceitar no MVP **ou** usar um agendador externo grátis (ex.: cron-job.org) chamando a rota a cada 15 min. **Decidir na Etapa 7.** |
-| HYPER/HYPE pode não ter par na Binance | A moeda fica sem cotação | Confirmar a moeda antes da Etapa 2; se não houver par, buscar em outra API só para ela |
+| ~~HYPER/HYPE pode não ter par na Binance~~ | — | Resolvido: HYPEUSDT existe em `data-api.binance.vision` (~US$ 24 mi/24h em 22/11/2026) |
 | Limite de requisições das APIs | Erro temporário | Buscar todas as moedas numa chamada só e guardar o último resultado no banco |
 | Dados financeiros pessoais (carteira) | Vazamento | RLS no Supabase, sem cadastro público, chaves só em `.env.local`/Vercel |
 | Virar produto para terceiros | Pode configurar recomendação de investimento (regulada pela CVM) | Manter os números como "informativos" com aviso visível; revisar a parte jurídica antes de abrir |
 
 ## 10. Pendências a confirmar com o Carlos
 
-1. HYPER = **Hyperlane (HYPER)** ou **Hyperliquid (HYPE)**?
+1. ~~HYPER ou HYPE?~~ **Resolvido (22/11/2026):** HYPE (Hyperliquid).
 2. O AVAX apareceu duas vezes: qual é a 10ª moeda?
-3. Telegram está ok para os alertas dos dois?
+3. ~~Telegram está ok?~~ **Resolvido (22/11/2026):** ok, resumo chegando no Telegram do Elias.
 4. Critérios da pontuação "vale a pena olhar" (pergunta 9), só para a Etapa 10.
 5. Quais especialistas entram na lista inicial (Etapa 6)?
 

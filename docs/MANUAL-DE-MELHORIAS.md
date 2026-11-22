@@ -15,7 +15,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 
 | # | Melhoria | Benefício | Esforço (P/M/G) | Prioridade |
 |---|---|---|---|---|
-| 1 | Confirmar HYPER × HYPE e a 10ª moeda com o Carlos | Lista certa. A HYPER movimenta só ~US$ 400 mil/dia, o que sugere que a pretendida é a HYPE | P | Alta |
+| 1 | Confirmar a 10ª moeda com o Carlos (HYPE já confirmada em 22/11/2026) | Lista certa | P | Alta |
 | 2 | Cadastrar o endereço publicado no Supabase (Authentication → URL Configuration → Site URL) | Necessário para e-mails de "esqueci a senha" (melhoria 3) | P | Média |
 | 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
 | 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |

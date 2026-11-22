@@ -21,6 +21,18 @@ Fluxo de cada etapa: **explica → Elias aprova → executa → mostra como test
 
 ## Estado
 
+### 22/11/2026 noite: HYPER → HYPE feita; próximo = novo layout "estilo corretora"
+**HYPE:** branch `feat/hype` (moedas.ts, seed, docs). Banco de produção já trocado pelo Elias (HYPE ativa, HYPER inativa, 0 operações/alertas na HYPER). Falta: merge na `main` + push (com ok do Elias) + E2E em produção.
+**Telegram:** confirmado pelo Elias (resumo chegou).
+
+**Próximo: layout estilo app de corretora (aprovado pelo Elias, branch `feat/layout-corretora`):**
+- Sempre escuro (tirar o modo claro). Fundo grafite ~`#181a20`, cartões ~`#1e2329`, destaque amarelo ~`#f0b90b` com texto preto nos botões; verde/vermelho seguem para alta/queda. Visual plano (sem sombra 3D pesada), botão com leve afundar.
+- Início: ranking em tabela (preço US$ em negrito + R$ embaixo em cinza, variação em etiqueta preenchida verde/vermelha); abas em texto.
+- Carteira: total grande no topo + lucro colorido embaixo; botão amarelo "Nova operação".
+- Celular: menu fixo embaixo com ícones (Início, Carteira, Especialistas, Alertas); computador: em cima.
+- Sem logo/nome/identidade da Binance, só o estilo. Só visual; E2E tem que continuar passando. Mostrar na 3010 antes de publicar.
+- Fear & Greed e mini gráfico: ficam para depois → anotar no `docs/MANUAL-DE-MELHORIAS.md`.
+
 **Publicado:** https://cripto-monitor-eta.vercel.app (Vercel, `gru1`). Repositório privado `github.com/EliasQa-nascimento/cripto-monitor`. **Push na `main` publica sozinho**: só fazer merge na `main` com testes verdes e com aprovação do Elias. Novas etapas: branch `feat/...` a partir da `main`.
 Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright test`.
 
@@ -43,7 +55,7 @@ Etapa 8 publicada (33/33 E2E em produção). Bot **@Cripto_monitor_elias_carlos_
 - Se o dólar ficar "aprox. pelo USDT" com frequência em produção: investigar a AwesomeAPI a partir da Vercel (`src/lib/cambio.ts`).
 
 **Pendente do Elias:**
-- Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.
+- Confirmar com o Carlos: qual é a 10ª moeda e a lista inicial de especialistas.
 - Opcional: Supabase → Authentication → URL Configuration → Site URL = endereço publicado (necessário só para "esqueci a senha").
 
 **Problemas abertos:**

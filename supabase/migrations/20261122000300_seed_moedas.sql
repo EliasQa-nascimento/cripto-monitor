@@ -11,7 +11,7 @@ insert into public.moedas (simbolo, nome, par) values
   ('BNB',   'BNB',       'BNBUSDT'),
   ('AVAX',  'Avalanche', 'AVAXUSDT'),
   ('ZEC',   'Zcash',     'ZECUSDT'),
-  ('HYPER', 'Hyperlane', 'HYPERUSDT'),  -- a confirmar com o Carlos (HYPER ou HYPE?)
+  ('HYPE',  'Hyperliquid', 'HYPEUSDT'),
   ('UNI',   'Uniswap',   'UNIUSDT'),
   ('USDT',  'Tether',    'USDTBRL')
 on conflict (simbolo) do update
