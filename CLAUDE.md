@@ -33,7 +33,12 @@ Fluxo de cada etapa: **explica → Elias aprova → executa → mostra como test
 - Fear & Greed e mini gráfico: anotados no `docs/MANUAL-DE-MELHORIAS.md` (itens 11 e 12).
 - Login: fundo `components/FundoMercado.tsx` (velas SVG com semente fixa + moedas douradas, CSS inline em `<style>`) e título "Suas criptos em US$ e R$".
 - Classes: `card-3d`/`vidro` = cartão plano; `aba-3d` = chip/botão cinza; `aba-texto` = aba sublinhada; `menu-principal`/`item-menu` = menu (embaixo no celular); `etiqueta-variacao`. Variacao tem `estilo="etiqueta" | "texto"`.
-- Pegadinha: o `next dev` às vezes serve CSS velho do `globals.css`; reiniciar o dev se uma classe nova não aparecer.
+- Pegadinha: **não rodar `npm.cmd run build` com o `npm.cmd run dev` ligado** (os dois usam `.next`; o dev passa a servir CSS velho e o E2E fica instável). Se acontecer: parar o dev, apagar `.next`, subir de novo.
+
+**Feito depois (branches empilhados, aguardando ok para publicar):**
+- `feat/trocar-senha`: `/conta` (abre pelo "Olá, nome"), `src/lib/senha.ts`, `app/conta/acoes.ts` (confere a senha atual com signInWithPassword e depois updateUser), `FormTrocarSenha`. E2E nunca troca a senha de verdade.
+- `feat/medo-ganancia` (sobre o anterior): item 11, `src/lib/medo-ganancia.ts` (alternative.me, sem chave, null se falhar) + `components/MedidorMedoGanancia.tsx` (meio-círculo SVG) no Início, em `<Suspense>` próprio.
+- Próximo possível: item 12 (mini gráfico). "Esqueci a senha" por e-mail precisa de SMTP próprio (Resend).
 
 **Publicado:** https://cripto-monitor-eta.vercel.app (Vercel, `gru1`). Repositório privado `github.com/EliasQa-nascimento/cripto-monitor`. **Push na `main` publica sozinho**: só fazer merge na `main` com testes verdes e com aprovação do Elias. Novas etapas: branch `feat/...` a partir da `main`.
 Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright test`.

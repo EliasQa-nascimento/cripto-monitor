@@ -47,6 +47,10 @@ Depois de entrar, você vê o painel.
 
 Todo dia às **9h** o app também guarda sozinho um "retrato" dos preços, que vai servir para o resumo diário.
 
+## Medo e Ganância
+
+No topo do Início, o medidor em meio-círculo mostra o **humor do mercado cripto** de 0 a 100: perto de 0 (vermelho) é **medo extremo**, perto de 100 (verde) é **ganância extrema**. Embaixo aparece o valor de ontem. O índice muda uma vez por dia (fonte: alternative.me). É só um termômetro, não é recomendação. Se a fonte estiver fora do ar, o medidor some e o resto da tela continua normal.
+
 ## Ranking (abas 4h e 24h)
 
 As moedas aparecem em ordem, **da que mais subiu para a que mais caiu**.

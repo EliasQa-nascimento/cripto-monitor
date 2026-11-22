@@ -26,3 +26,14 @@ test("mostra cada moeda com preço em USD e BRL e variação 4h/24h (F1)", async
   }
   await expect(page.getByText(/Atualizado em/)).toBeVisible();
 });
+
+test("mostra o medidor Medo e Ganância com valor de 0 a 100 (item 11)", async ({ page }) => {
+  await page.goto("/");
+  const medidor = page.getByTestId("medo-ganancia");
+  // Depende da alternative.me: se ela estiver fora, o medidor some de propósito.
+  await expect(medidor).toBeVisible();
+  const valor = Number(await medidor.getAttribute("data-valor"));
+  expect(valor).toBeGreaterThanOrEqual(0);
+  expect(valor).toBeLessThanOrEqual(100);
+  await expect(medidor).toContainText(/Medo extremo|Medo|Neutro|Ganância extrema|Ganância/);
+});
