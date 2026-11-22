@@ -128,6 +128,9 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `/carteira` | GET | Resumo, posição por moeda, formulário e lista de operações | Logado |
 | `registrarOperacao` (Server Action) | POST | `obterUsuario` → `validarOperacao` → insert em `operacoes` → `refresh()` | Logado (RLS: só o próprio) |
 | `excluirOperacao` (Server Action) | POST | `obterUsuario` → delete por `id` (UUID validado) → `refresh()` | Logado (RLS: só o próprio) |
+| `/especialistas` | GET | Especialistas (lista compartilhada) e anotações. `?moeda=SOL` filtra os dois | Logado |
+| `cadastrarEspecialista` / `excluirEspecialista` | POST | Valida (`src/lib/especialistas.ts`: https obrigatório, rede detectada pelo link) e grava; excluir só o próprio (RLS; `count = 0` → "Só quem cadastrou pode excluir") | Logado |
+| `criarAnotacao` / `excluirAnotacao` | POST | Grava com o preço da reserva (`cotacoes_atuais`) no campo `preco_usd_na_hora`; privada salvo se `compartilhada` | Logado |
 | `atualizarAgora` (Server Action) | POST | Botão "Atualizar agora": `obterUsuario` → `refresh()` (a tela busca as cotações de novo) | Logado |
 | `/api/cron` | GET | Tarefa das 9h: busca cotações, grava `cotacoes_diarias` (retrato do dia) e `cotacoes_atuais`. Agenda em `vercel.json` (`0 12 * * *` UTC = 9h de Brasília; no plano Hobby pode atrasar até ~1h) | Só com `Authorization: Bearer <CRON_SECRET>` (o proxy não redireciona esta rota) |
 | `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
@@ -140,8 +143,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 | Comando | O que roda | Quantos |
 |---|---|---|
-| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 113 |
-| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 29 |
+| `npm.cmd run test` | Vitest: `tests/unit` + `tests/db` (PGlite, sem internet) | 142 |
+| `npm.cmd run test:e2e` | Playwright em desktop e celular, sobe o servidor sozinho; **precisa de internet e do `.env.local`** | 31 |
 | `npm.cmd run lint` / `npx.cmd tsc --noEmit` / `npm.cmd run build` | Qualidade e build | — |
 
 | Arquivo | Cobre |
@@ -150,6 +153,8 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `unit/ranking.test.ts` | Ordem 4h/24h, negativos, empate por símbolo, `null` no fim |
 | `unit/carteira.test.ts` | Preço médio, venda e lucro realizado, prejuízo, arredondamento, sem cotação, leitura de "0,5"/"1.234,56", validação do formulário, fuso de Brasília |
 | `e2e/carteira.spec.ts` | Menu, validação, compra, venda sem saldo recusada pelo banco, excluir com confirmação. **Grava no Supabase real**: cada operação leva a marca `e2e-<projeto>-<hora>` na observação e é apagada no fim; desktop usa UNI e celular usa AAVE |
+| `unit/especialistas.test.ts` | Detecção da rede (inclusive domínio falso parecido), https obrigatório, recusa `javascript:`, validação de especialista e anotação |
+| `e2e/especialistas.spec.ts` | Cadastro (link inválido mantém o digitado), "Abrir perfil" com `target=_blank` + `noopener`, anotação vista pela moeda a partir do painel. Grava no Supabase real com marca e apaga no fim (desktop ZEC, celular AVAX) |
 | `unit/atualizacao.test.ts` | Senha do cron, cron livre do proxy, conversão para o banco, reserva quando a API cai |
 | `e2e/atualizacao.spec.ts` | Cron recusa sem senha; "Atualizar agora" mantém a tela e a aba |
 | `unit/rotas.test.ts` | Redirecionamento e destino seguro |
@@ -208,4 +213,6 @@ $env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright te
 | E2E pula os testes logados | Falta `E2E_EMAIL`/`E2E_SENHA` | Adicionar no `.env.local` |
 | Acentos viram `Ã§` | Arquivo regravado pelo `Set-Content` do PowerShell 5.1 | Editar pelo VS Code ou pelas ferramentas de edição |
 | `git commit -m` corta a mensagem no PowerShell | Aspas na mensagem | `git commit -F arquivo.txt` |
+| Formulário "não faz nada" ao enviar | Validação nativa do navegador (ex.: `type="url"` sem https) bloqueia em silêncio | Validar no servidor; usar `type="text"` + `inputMode` |
+| Formulário se apaga quando dá erro | O React 19 limpa o form após a Server Action | A ação devolve os `campos` e o form usa `defaultValue` com eles |
 | USDT a ~US$ 1,03 no fim de semana | AwesomeAPI parada desde sexta | Não é bug |

@@ -194,6 +194,7 @@ Ao fim das etapas grandes (4, 5, 8 e 9), rodar a skill `docs`. Antes do deploy, 
 | 3 — Ranking | ✅ Concluída (22/11/2026). Abas 4h/24h, aba guardada na URL (`?janela=`) |
 | 4 — Login | ✅ Concluída (22/11/2026). Proxy + 2ª trava no servidor, `/login`, "Olá, nome", Sair só do aparelho. Manuais em `docs/` |
 | 5 — Carteira | ✅ Concluída (22/11/2026). `/carteira`, `src/lib/carteira.ts`, venda sem saldo barrada pelo banco |
+| 6 — Especialistas e anotações | ✅ Concluída (22/11/2026). `/especialistas`, filtro por moeda, link no cartão do painel |
 | 7 — Atualização 9h + botão | ✅ Concluída (22/11/2026). `/api/cron` com `CRON_SECRET`, retrato em `cotacoes_diarias`, reserva em `cotacoes_atuais` (fallback F1 persistente), botão "Atualizar agora" |
 | 9 — Publicar (antecipada) | 🟡 1º deploy feito em 22/11/2026 (Vercel, região `gru1`, 19/19 E2E em produção). Cron configurado em `vercel.json` (Etapa 7). Decisão do Elias: publicar já o que existe e subir as próximas etapas uma a uma |
 | Banco (todas as etapas) | ✅ SQL testado (PGlite) e rodado no Supabase (projeto `cripto-monitor`, São Paulo) em 22/11/2026 |

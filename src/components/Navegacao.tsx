@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/", rotulo: "Painel" },
   { href: "/carteira", rotulo: "Carteira" },
+  { href: "/especialistas", rotulo: "Especialistas" },
 ] as const;
 
 /** Menu principal. A página atual fica marcada (aria-current) e "afundada". */
@@ -13,7 +14,7 @@ export function Navegacao() {
   const atual = usePathname();
   return (
     <nav aria-label="Principal">
-      <ul className="flex gap-2">
+      <ul className="flex flex-wrap gap-2">
         {LINKS.map((l) => {
           const ativo = atual === l.href;
           return (

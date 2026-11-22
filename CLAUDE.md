@@ -30,7 +30,9 @@ Testar produção: `$env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; n
 
 Etapa 5 publicada (25/25 E2E em produção). **Etapa 7 pronta** no branch `feat/atualizacao`: `/api/cron` (`CRON_SECRET`, `vercel.json` crons), `src/lib/{cron,cotacoes-reserva,cotacoes-banco,cotacoes-servidor}.ts`, `supabase/admin.ts` (service_role), botão `BotaoAtualizar`. 113 unit + 29 E2E. `CRON_SECRET` gerado no `.env.local`.
 
-**Próximo:** Elias cadastra `SUPABASE_SERVICE_ROLE_KEY` e `CRON_SECRET` na Vercel → merge `feat/atualizacao` → `main` + push → E2E em produção + chamar o cron de produção. Depois: Etapa 6 (especialistas e anotações), Etapa 8 (Telegram).
+**Etapa 6 pronta** no branch `feat/especialistas` (empilhado sobre `feat/atualizacao`): `/especialistas`, `src/lib/especialistas{,-dados}.ts`, `components/{Especialistas,FormEspecialista,FormAnotacao,BotaoExcluir}.tsx`. 142 unit + 31 E2E.
+
+**Próximo:** Elias cadastra `SUPABASE_SERVICE_ROLE_KEY` e `CRON_SECRET` na Vercel → merge `feat/especialistas` (contém a 7) → `main` + push → E2E em produção + chamar o cron de produção. Depois: Etapa 8 (Telegram; Elias cria o bot no @BotFather e põe `TELEGRAM_BOT_TOKEN` no `.env.local` e na Vercel).
 
 **Pendente do Elias:**
 - Confirmar com o Carlos: HYPER ou HYPE (volume da HYPER é só ~US$ 400 mil/24h), qual é a 10ª moeda, Telegram ok, lista inicial de especialistas.

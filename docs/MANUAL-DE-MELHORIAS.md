@@ -20,6 +20,8 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 3 | "Esqueci minha senha" na tela de login | Não depender do Elias para trocar a senha | M | Média |
 | 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
 | 5 | Gráfico com o histórico das 9h (`cotacoes_diarias`) | Ver a evolução de cada moeda | M | Baixa |
+| 7 | Mostrar o nome de quem cadastrou (hoje aparece "outro usuário": o RLS de `perfis` só deixa ler o próprio) | Mais claro | P | Baixa |
+| 8 | Comparar o preço da anotação com o de hoje ("+12% desde a dica") | Avaliar especialistas | P | Média |
 | 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
 
 ## Dívida técnica
@@ -66,5 +68,6 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Corrigido o aviso "Date.now() while prerendering" na saudação |
 | 22/11/2026 | Revisão de segurança, cabeçalhos de segurança e região São Paulo |
 | 22/11/2026 | Branches juntados na `main`, repositório privado no GitHub e **1º deploy na Vercel**: 19/19 E2E passando em produção |
+| 22/11/2026 | Etapa 6: especialistas (atalhos compartilhados) e anotações por moeda (privadas ou compartilhadas, com preço da hora); link "Anotações" no cartão do painel |
 | 22/11/2026 | Etapa 7: botão "Atualizar agora", cron das 9h com retrato diário e reserva de cotações no banco (corrige o bug do aviso "desatualizado" só em memória) |
 | 22/11/2026 | Etapa 5: carteira (registrar compra/venda, preço médio, lucro realizado e não realizado, excluir com confirmação) e menu Painel/Carteira |

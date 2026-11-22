@@ -84,6 +84,28 @@ Toque em **Carteira**, no menu do topo. Ali você registra o que comprou e vende
 - O app não deixa vender mais do que você tem. Também não deixa excluir uma compra se isso deixar uma venda "sem cobertura": exclua a venda antes.
 - O preço médio considera só as compras. Vender não muda o preço médio do que sobrou; o lucro das vendas aparece como "Já realizado nas vendas".
 
+## Especialistas e anotações
+
+Toque em **Especialistas**, no menu. Ali ficam os **atalhos** para os perfis que vocês acompanham e as **anotações** sobre cada moeda.
+
+O app não mostra os posts das redes, porque o Instagram não permite. Ele guarda o link: toque em **Abrir perfil ↗** para ver lá.
+
+**Cadastrar um especialista:**
+1. Digite o **nome**.
+2. Cole o **link do perfil** (pode ser `instagram.com/fulano`). A rede é detectada sozinha.
+3. Marque as **moedas** que ele costuma comentar.
+4. Toque em **Cadastrar**.
+
+A lista de especialistas é **dos dois**: o que você cadastra, o Carlos também vê. Só quem cadastrou pode excluir.
+
+**Fazer uma anotação** (ex.: "Fulano disse que SOL pode testar US$ 80"):
+1. Escolha a **moeda** e, se quiser, **quem disse**.
+2. Escreva a anotação.
+3. Marque **Compartilhar com o outro usuário** se quiser que o Carlos veja. Sem marcar, só você vê (🔒).
+4. Toque em **Salvar anotação**. O app guarda junto o **preço da moeda naquele momento**, para depois você comparar.
+
+**Ver por moeda:** use os botões de moeda no topo da página, ou toque em **📝 Anotações** no cartão da moeda, no painel.
+
 ## Sair
 
 Toque em **Sair**, no canto de cima. Você volta para a tela de login.

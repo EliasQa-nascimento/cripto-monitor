@@ -9,7 +9,8 @@ import {
   formatarUsd,
 } from "@/lib/formatar";
 import { obterCotacoesDoServidor } from "@/lib/cotacoes-servidor";
-import { BotaoExcluirOperacao } from "./BotaoExcluirOperacao";
+import { excluirOperacao } from "@/app/carteira/acoes";
+import { BotaoExcluir } from "./BotaoExcluir";
 import { FormOperacao } from "./FormOperacao";
 
 /** Texto e cor de lucro/prejuízo: verde ▲ / vermelho ▼. */
@@ -177,7 +178,12 @@ export async function Carteira() {
                       {o.observacao && ` · ${o.observacao}`}
                     </p>
                   </div>
-                  <BotaoExcluirOperacao id={o.id} simbolo={o.simbolo} descricao={descricao} />
+                  <BotaoExcluir
+                    acao={excluirOperacao}
+                    id={o.id}
+                    descricao={descricao}
+                    extras={{ simbolo: o.simbolo }}
+                  />
                 </li>
               );
             })}

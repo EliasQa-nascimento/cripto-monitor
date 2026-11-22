@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Cotacao } from "@/lib/cotacoes";
 import { formatarBrl, formatarCompacto, formatarUsd } from "@/lib/formatar";
 import type { Janela } from "@/lib/binance";
@@ -57,6 +58,14 @@ export function CartaoMoeda({ cotacao: c, posicao, janelaEmDestaque, aConfirmar 
       </div>
 
       {aConfirmar && <p className="text-xs text-texto-suave">⚠️ A confirmar: {aConfirmar}</p>}
+
+      <Link
+        href={`/especialistas?moeda=${c.simbolo}`}
+        className="mt-auto self-start text-sm font-semibold text-primaria underline underline-offset-2"
+        aria-label={`Anotações e especialistas sobre ${c.simbolo}`}
+      >
+        📝 Anotações
+      </Link>
     </li>
   );
 }
