@@ -10,10 +10,12 @@ type Props = {
   cotacoes: Cotacao[];
   /** Avisos "a confirmar" por símbolo (vem de MOEDAS). */
   avisos: Record<string, string | undefined>;
+  /** Histórico de 24h por símbolo para os mini gráficos (pode faltar). */
+  historicos?: Record<string, number[]>;
 };
 
 /** Abas 4h/24h + lista ordenada. A aba escolhida fica na URL (?janela=24h). */
-export function RankingCotacoes({ cotacoes, avisos }: Props) {
+export function RankingCotacoes({ cotacoes, avisos, historicos = {} }: Props) {
   const parametros = useSearchParams();
   const janela = lerJanela(parametros.get("janela"));
   const ranking = ordenarRanking(cotacoes, janela);
@@ -66,6 +68,7 @@ export function RankingCotacoes({ cotacoes, avisos }: Props) {
             posicao={i + 1}
             janelaEmDestaque={janela}
             aConfirmar={avisos[c.simbolo]}
+            serie24h={historicos[c.simbolo]}
           />
         ))}
       </ul>

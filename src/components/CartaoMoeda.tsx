@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Cotacao } from "@/lib/cotacoes";
 import { formatarBrl, formatarCompacto, formatarUsd } from "@/lib/formatar";
 import type { Janela } from "@/lib/binance";
+import { MiniGrafico } from "./MiniGrafico";
 import { Variacao } from "./Variacao";
 
 type Props = {
@@ -9,10 +10,12 @@ type Props = {
   posicao?: number;
   janelaEmDestaque?: Janela;
   aConfirmar?: string;
+  /** Fechamentos de hora em hora nas últimas 24h (mini gráfico). */
+  serie24h?: readonly number[];
 };
 
-/** Linha da tabela de cotações: moeda | preço (US$ e R$) | variação em etiqueta. */
-export function CartaoMoeda({ cotacao: c, posicao, janelaEmDestaque = "4h", aConfirmar }: Props) {
+/** Linha da tabela de cotações: moeda + mini gráfico | preço (US$ e R$) | variação em etiqueta. */
+export function CartaoMoeda({ cotacao: c, posicao, janelaEmDestaque = "4h", aConfirmar, serie24h }: Props) {
   const outra: Janela = janelaEmDestaque === "4h" ? "24h" : "4h";
   const valor = (j: Janela) => (j === "4h" ? c.variacao4h : c.variacao24h);
 
@@ -33,11 +36,11 @@ export function CartaoMoeda({ cotacao: c, posicao, janelaEmDestaque = "4h", aCon
         )}
         <span
           aria-hidden="true"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-superficie-2 font-mono text-[0.65rem] font-bold text-primaria"
+          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-superficie-2 font-mono text-[0.65rem] font-bold text-primaria sm:flex"
         >
           {c.simbolo.slice(0, 3)}
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 shrink-0">
           <p className="flex items-center gap-1.5">
             <span className="text-base font-bold leading-tight">{c.simbolo}</span>
             <Link
@@ -57,6 +60,11 @@ export function CartaoMoeda({ cotacao: c, posicao, janelaEmDestaque = "4h", aCon
           </p>
           {aConfirmar && <p className="text-xs text-texto-suave">⚠️ A confirmar: {aConfirmar}</p>}
         </div>
+        <MiniGrafico
+          valores={serie24h}
+          largura={56}
+          className="pointer-events-none ml-auto hidden w-12 min-w-0 shrink min-[360px]:block sm:w-16"
+        />
       </div>
 
       <div className="text-right">

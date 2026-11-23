@@ -52,6 +52,10 @@ body {
 
 /* No celular o menu fica fixo embaixo: o conteúdo não pode ficar escondido atrás dele. */
 @media (max-width: 639px) {
+  /* Ao rolar até um item (teclado, links #), ele para acima do menu fixo. */
+  html {
+    scroll-padding-bottom: calc(var(--altura-menu-baixo) + env(safe-area-inset-bottom) + 16px);
+  }
   body {
     padding-bottom: calc(var(--altura-menu-baixo) + env(safe-area-inset-bottom));
   }

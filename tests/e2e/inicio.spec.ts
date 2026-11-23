@@ -27,6 +27,15 @@ test("mostra cada moeda com preço em USD e BRL e variação 4h/24h (F1)", async
   await expect(page.getByText(/Atualizado em/)).toBeVisible();
 });
 
+test("mostra o mini gráfico de 24h nas moedas cotadas em USDT (item 12)", async ({ page }) => {
+  await page.goto("/");
+  const btc = page.locator('[data-testid="cartao-moeda"][data-simbolo="BTC"]');
+  await expect(btc.getByTestId("mini-grafico")).toBeVisible();
+  // USDT é cotado em reais: fica sem mini gráfico de propósito.
+  const usdt = page.locator('[data-testid="cartao-moeda"][data-simbolo="USDT"]');
+  await expect(usdt.getByTestId("mini-grafico")).toHaveCount(0);
+});
+
 test("mostra o medidor Medo e Ganância com valor de 0 a 100 (item 11)", async ({ page }) => {
   await page.goto("/");
   const medidor = page.getByTestId("medo-ganancia");

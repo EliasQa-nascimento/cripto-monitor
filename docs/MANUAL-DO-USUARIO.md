@@ -51,6 +51,10 @@ Todo dia às **9h** o app também guarda sozinho um "retrato" dos preços, que v
 
 No topo do Início, o medidor em meio-círculo mostra o **humor do mercado cripto** de 0 a 100: perto de 0 (vermelho) é **medo extremo**, perto de 100 (verde) é **ganância extrema**. Embaixo aparece o valor de ontem. O índice muda uma vez por dia (fonte: alternative.me). É só um termômetro, não é recomendação. Se a fonte estiver fora do ar, o medidor some e o resto da tela continua normal.
 
+## Mini gráficos
+
+Cada moeda do ranking mostra um **mini gráfico das últimas 24h** (um ponto por hora): verde se terminou acima de onde começou, vermelho se abaixo. O USDT não tem, porque a cotação dele vem em reais. Na **Carteira**, o gráfico ao lado do total mostra como o valor teria variado nas últimas 24h **com as quantidades que você tem hoje**. Se a Binance não responder, os mini gráficos somem e o resto continua normal.
+
 ## Ranking (abas 4h e 24h)
 
 As moedas aparecem em ordem, **da que mais subiu para a que mais caiu**.

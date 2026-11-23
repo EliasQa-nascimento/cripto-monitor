@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { obterUsuario } from "@/lib/auth";
 import { obterCotacoesDoServidor } from "@/lib/cotacoes-servidor";
 import { formatarBrl, formatarHorario } from "@/lib/formatar";
+import { buscarHistorico24h } from "@/lib/historico";
 import { MOEDAS } from "@/lib/moedas";
 import { BotaoAtualizar } from "./BotaoAtualizar";
 import { RankingCotacoes } from "./RankingCotacoes";
@@ -13,7 +14,8 @@ export async function ListaCotacoes() {
   // Cotação muda a cada segundo: buscar sempre na hora do acesso.
   await connection();
   await obterUsuario(); // 2ª trava: sem login não mostra nada (F3).
-  const estado = await obterCotacoesDoServidor();
+  // Em paralelo: o histórico dos mini gráficos não atrasa as cotações.
+  const [estado, historicos] = await Promise.all([obterCotacoesDoServidor(), buscarHistorico24h()]);
 
   if (estado.tipo === "erro") {
     return (
@@ -60,7 +62,7 @@ export async function ListaCotacoes() {
         </p>
       )}
 
-      <RankingCotacoes cotacoes={dados.cotacoes} avisos={AVISOS} />
+      <RankingCotacoes cotacoes={dados.cotacoes} avisos={AVISOS} historicos={historicos} />
     </>
   );
 }

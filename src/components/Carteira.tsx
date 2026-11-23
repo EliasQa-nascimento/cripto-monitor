@@ -10,7 +10,9 @@ import {
 } from "@/lib/formatar";
 import { obterCotacoesDoServidor } from "@/lib/cotacoes-servidor";
 import { excluirOperacao } from "@/app/carteira/acoes";
+import { buscarHistorico24h, serieDaCarteira } from "@/lib/historico";
 import { BotaoExcluir } from "./BotaoExcluir";
+import { MiniGrafico } from "./MiniGrafico";
 import { FormOperacao } from "./FormOperacao";
 
 /** Texto e cor de lucro/prejuízo: verde ▲ / vermelho ▼. */
@@ -70,13 +72,18 @@ function CartaoPosicao({ p }: { p: Posicao }) {
 /** Conteúdo da carteira: lê sessão, banco e cotações, então fica dentro de <Suspense>. */
 export async function Carteira() {
   await connection();
-  const [operacoes, cotacoes] = await Promise.all([listarOperacoes(), obterCotacoesDoServidor()]);
+  const [operacoes, cotacoes, historicos] = await Promise.all([
+    listarOperacoes(),
+    obterCotacoesDoServidor(),
+    buscarHistorico24h(),
+  ]);
 
   const dados = cotacoes.tipo === "erro" ? null : cotacoes.dados;
   const precos = new Map(dados?.cotacoes.map((c) => [c.simbolo, c.precoUsd]) ?? []);
   const posicoes = calcularPosicoes(operacoes, precos, dados?.cambio.usdBrl ?? null);
   const abertas = posicoes.filter((p) => p.quantidade > 0);
   const resumo = resumirCarteira(posicoes);
+  const serie = serieDaCarteira(posicoes, historicos);
 
   return (
     <div className="mt-6 flex flex-col gap-8">
@@ -92,8 +99,16 @@ export async function Carteira() {
         </h2>
         <dl className="mt-1 flex flex-col gap-1">
           <dt className="sr-only">Valor atual</dt>
-          <dd className="text-4xl font-bold tabular-nums sm:text-5xl">
-            {resumo.valorAtualUsd === null ? "—" : formatarUsd(resumo.valorAtualUsd)}
+          <dd className="flex flex-wrap items-end justify-between gap-3">
+            <span className="text-4xl font-bold tabular-nums sm:text-5xl">
+              {resumo.valorAtualUsd === null ? "—" : formatarUsd(resumo.valorAtualUsd)}
+            </span>
+            {serie && (
+              <span className="flex flex-col items-end text-xs text-texto-suave">
+                <MiniGrafico valores={serie} largura={140} altura={44} />
+                últimas 24h (com as quantidades de hoje)
+              </span>
+            )}
           </dd>
           {resumo.valorAtualBrl !== null && (
             <dd className="text-sm text-texto-suave tabular-nums">≈ {formatarBrl(resumo.valorAtualBrl)}</dd>

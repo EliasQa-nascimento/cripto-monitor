@@ -26,7 +26,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 10 | Reativar um alerta já disparado com um toque | Não precisar criar de novo | P | Baixa |
 | 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
 | 11 | ~~Medidor "Medo e Ganância" no Início~~ **Feito em 22/11/2026** (alternative.me) | Termômetro do mercado, como nos apps de corretora | M | — |
-| 12 | Mini gráfico (sparkline) de 24h em cada moeda e no resumo da carteira (klines da Binance) | Ver a tendência sem abrir outro app | M | Média |
+| 12 | ~~Mini gráfico de 24h em cada moeda e no resumo da carteira~~ **Feito em 22/11/2026** (klines 1h da Binance; USDT fica sem, pois o par é em reais) | Ver a tendência sem abrir outro app | M | — |
 
 ## Dívida técnica
 
