@@ -84,6 +84,17 @@ export async function MedidorMedoGanancia() {
         <p className="mt-1 text-xs text-texto-suave">
           0 = medo extremo · 100 = ganância extrema. Termômetro do humor do mercado, não é recomendação.
         </p>
+        <p className="mt-1 text-xs text-texto-suave">
+          Fonte:{" "}
+          <a
+            href="https://alternative.me/crypto/fear-and-greed-index/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-primaria"
+          >
+            alternative.me
+          </a>
+        </p>
       </div>
     </section>
   );
