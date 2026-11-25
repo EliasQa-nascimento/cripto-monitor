@@ -105,6 +105,12 @@ export function validarEspecialista(campos: {
   return { ok: true, especialista: { nome, plataforma, url, moedas, observacao: observacao || null } };
 }
 
+/** Quanto a moeda andou desde a anotação, em % ("+12% desde a dica"). null se falta um dos preços. */
+export function variacaoDesdeAnotacao(precoNaHora: number | null, precoAgora: number | null | undefined): number | null {
+  if (precoNaHora === null || precoAgora == null || !(precoNaHora > 0) || !Number.isFinite(precoAgora)) return null;
+  return ((precoAgora - precoNaHora) / precoNaHora) * 100;
+}
+
 export type NovaAnotacao = { simbolo: string; texto: string; especialistaId: string | null; compartilhada: boolean };
 
 export function validarAnotacao(campos: {

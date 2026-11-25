@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { excluirAnotacao, excluirEspecialista } from "@/app/especialistas/acoes";
-import { NOME_PLATAFORMA } from "@/lib/especialistas";
+import { carregarCotacoesSalvas } from "@/lib/cotacoes-banco";
+import { NOME_PLATAFORMA, variacaoDesdeAnotacao } from "@/lib/especialistas";
 import { listarAnotacoes, listarEspecialistas } from "@/lib/especialistas-dados";
-import { formatarHorario, formatarUsd } from "@/lib/formatar";
+import { formatarHorario, formatarPercentual, formatarUsd } from "@/lib/formatar";
 import { buscarMoeda, MOEDAS } from "@/lib/moedas";
 import { BotaoExcluir } from "./BotaoExcluir";
 import { FormAnotacao } from "./FormAnotacao";
@@ -17,7 +18,13 @@ export async function Especialistas({ busca }: Props) {
   const { moeda: bruto } = await busca;
   const filtro = buscarMoeda(typeof bruto === "string" ? bruto : "")?.simbolo;
 
-  const [especialistas, anotacoes] = await Promise.all([listarEspecialistas(), listarAnotacoes(filtro)]);
+  const [especialistas, anotacoes, salvas] = await Promise.all([
+    listarEspecialistas(),
+    listarAnotacoes(filtro),
+    // Último preço guardado (renovado ao abrir o app e pelo cron): barato e suficiente para o "desde a anotação".
+    carregarCotacoesSalvas().catch(() => null),
+  ]);
+  const precoAgora = new Map(salvas?.cotacoes.map((c) => [c.simbolo, c.precoUsd]) ?? []);
   const visiveis = filtro ? especialistas.filter((e) => e.moedas.includes(filtro)) : especialistas;
 
   return (
@@ -60,6 +67,7 @@ export async function Especialistas({ busca }: Props) {
                     {a.precoUsdNaHora !== null && (
                       <span className="text-texto-suave tabular-nums">· preço na hora {formatarUsd(a.precoUsdNaHora)}</span>
                     )}
+                    <DesdeAnotacao variacao={variacaoDesdeAnotacao(a.precoUsdNaHora, precoAgora.get(a.simbolo))} />
                     <span className="text-xs text-texto-suave">
                       {a.ehMinha ? (a.compartilhada ? "🔓 compartilhada" : "🔒 só você") : "👥 de outra pessoa"}
                     </span>
@@ -124,6 +132,19 @@ export async function Especialistas({ busca }: Props) {
         )}
       </section>
     </div>
+  );
+}
+
+/** "▲ +12,00% desde a anotação", verde ou vermelho. */
+function DesdeAnotacao({ variacao }: { variacao: number | null }) {
+  if (variacao === null) return null;
+  const cor = variacao > 0 ? "text-alta" : variacao < 0 ? "text-queda" : "text-texto-suave";
+  const seta = variacao > 0 ? "▲ " : variacao < 0 ? "▼ " : "";
+  return (
+    <span className={`font-semibold tabular-nums ${cor}`} data-testid="desde-anotacao">
+      · {seta}
+      {formatarPercentual(variacao)} desde a anotação
+    </span>
   );
 }
 

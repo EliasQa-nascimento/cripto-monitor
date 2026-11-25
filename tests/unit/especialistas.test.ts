@@ -4,7 +4,24 @@ import {
   normalizarUrl,
   validarAnotacao,
   validarEspecialista,
+  variacaoDesdeAnotacao,
 } from "@/lib/especialistas";
+
+describe("variacaoDesdeAnotacao (item 8)", () => {
+  it("calcula a alta e a queda desde a anotação", () => {
+    expect(variacaoDesdeAnotacao(100, 112)).toBeCloseTo(12);
+    expect(variacaoDesdeAnotacao(80, 60)).toBeCloseTo(-25);
+    expect(variacaoDesdeAnotacao(50, 50)).toBe(0);
+  });
+
+  it("devolve null quando falta preço ou o preço da hora é inválido", () => {
+    expect(variacaoDesdeAnotacao(null, 100)).toBeNull();
+    expect(variacaoDesdeAnotacao(100, null)).toBeNull();
+    expect(variacaoDesdeAnotacao(100, undefined)).toBeNull();
+    expect(variacaoDesdeAnotacao(0, 100)).toBeNull();
+    expect(variacaoDesdeAnotacao(100, Number.NaN)).toBeNull();
+  });
+});
 
 describe("detectarPlataforma", () => {
   it.each([

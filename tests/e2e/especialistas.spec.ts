@@ -71,5 +71,9 @@ test("cadastra especialista, abre o perfil e anota sobre a moeda (Etapa 6)", asy
   const anotacao = page.getByTestId("anotacao").filter({ hasText: marca });
   await expect(anotacao).toContainText(moeda);
   await expect(anotacao).toContainText("🔒 só você");
+  // Item 8: com o preço da hora guardado, mostra quanto andou desde então.
+  if ((await anotacao.textContent())?.includes("preço na hora")) {
+    await expect(anotacao.getByTestId("desde-anotacao")).toContainText(/[+-]?\d+,\d{2}% desde a anotação/);
+  }
   await expect(page.getByTestId("especialista").filter({ hasText: marca })).toHaveCount(1);
 });
