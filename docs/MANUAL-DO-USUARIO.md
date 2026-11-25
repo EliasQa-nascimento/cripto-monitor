@@ -131,7 +131,7 @@ Toque em **Alertas**, no menu.
 Quando o preço passar do valor, chega uma mensagem no Telegram, e o alerta vai para **Já disparados**. Ele não avisa de novo.
 
 **Bom saber:**
-- Os alertas são conferidos **às 9h**, quando alguém toca em **Atualizar agora** e quando alguém abre o app (no máximo 1 vez por minuto). **Não é em tempo real**: se ninguém abrir o app, o aviso só sai às 9h.
+- Os alertas são conferidos **a cada 15 minutos**, sozinhos, mesmo com o app fechado (e também quando alguém abre o app ou toca em **Atualizar agora**). Então o aviso chega, no máximo, uns 15 minutos depois de o preço passar do valor. Se o preço passar e voltar dentro desses 15 minutos, pode não avisar.
 - Todo dia às 9h chega o **resumo**, com as 3 maiores altas e as 3 maiores quedas de 24h. Para desligar, toque em **🔔 Resumo das 9h** na página de alertas.
 - Cada um vê e recebe só os próprios alertas.
 

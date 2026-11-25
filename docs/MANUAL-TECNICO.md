@@ -97,7 +97,7 @@ No PowerShell do Elias use `npm.cmd`/`npx.cmd`, porque o `npm.ps1` é bloqueado.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys → *publishable* | Login e banco (o RLS protege) |
 | `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Gravar cotações (reserva e cron) |
 | `TELEGRAM_BOT_TOKEN` | @BotFather → `/newbot` | Alertas, resumo das 9h e o código de conexão |
-| `CRON_SECRET` | texto longo aleatório (mínimo 16; o nosso tem 48) | Senha da rota `/api/cron`. A Vercel envia sozinha no cron |
+| `CRON_SECRET` | texto longo aleatório (mínimo 16; o nosso tem 48) | Senha das rotas `/api/cron` e `/api/cron/alertas`. A Vercel envia sozinha no cron das 9h; no cron-job.org está no cabeçalho `Authorization: Bearer ...`. **Se trocar o valor, troque nos 3 lugares:** Vercel, `.env.local` e cron-job.org |
 | `E2E_EMAIL` / `E2E_SENHA` | um dos usuários | Só os testes E2E |
 
 ## 6. Banco de dados
@@ -118,7 +118,7 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 
 **Reserva de cotações (F1):** a cada busca bem-sucedida, `obterCotacoesDoServidor()` (`src/lib/cotacoes-servidor.ts`) grava `cotacoes_atuais` com `after()`, no máximo 1 vez por minuto, sem atrasar a tela. Se a Binance cair: usa a memória; se o servidor reiniciou, lê `cotacoes_atuais` e mostra "dados podem estar desatualizados". As gravações usam `src/lib/supabase/admin.ts` (service_role, só no servidor).
 
-**Alertas (F6):** `verificarAlertas()` (`src/lib/alertas-servidor.ts`) roda no cron e no `after()` de cada busca boa (no máximo 1x/min). Cada alerta é marcado `disparado_em` com update condicional (`is null`) **antes** de enviar: nunca avisa duas vezes. Telegram em `src/lib/telegram.ts` (Bot API via `fetch`; erros nunca incluem a URL com o token). Sem webhook: a conexão usa `getUpdates`.
+**Alertas (F6):** `verificarAlertas()` (`src/lib/alertas-servidor.ts`) roda no cron das 9h, no `/api/cron/alertas` (a cada 15 min, pelo cron-job.org) e no `after()` de cada busca boa (no máximo 1x/min). Cada alerta é marcado `disparado_em` com update condicional (`is null`) **antes** de enviar: nunca avisa duas vezes. Telegram em `src/lib/telegram.ts` (Bot API via `fetch`; erros nunca incluem a URL com o token). Sem webhook: a conexão usa `getUpdates`.
 
 **Hoje o app usa todas as tabelas:** `perfis`, `operacoes`, `alertas`, `especialistas`, `anotacoes`, `cotacoes_atuais`, `cotacoes_diarias`, `moedas` e o Auth. Os cálculos da carteira são feitos em `src/lib/carteira.ts` com a mesma regra da visão `posicoes` (preço médio = média ponderada das compras). As outras tabelas já existem e entram nas Etapas 6 a 8.
 
@@ -137,6 +137,7 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `criarAlerta` / `excluirAlerta` | POST | Valida (`src/lib/alertas.ts`) e grava em `alertas` (RLS: só o próprio) | Logado |
 | `conectarTelegram` | POST | `getUpdates` do bot, acha o `/start <código>` (HMAC do id do usuário com o token) em conversa privada e grava `perfis.telegram_chat_id` | Logado |
 | `atualizarAgora` (Server Action) | POST | Botão "Atualizar agora": `obterUsuario` → `refresh()` (a tela busca as cotações de novo) | Logado |
+| `/api/cron/alertas` | GET | Alertas a cada 15 min: `contarAlertasPendentes()`; se houver algum, busca as cotações, renova `cotacoes_atuais` e chama `verificarAlertas()`. Não grava retrato nem manda resumo. Chamada pelo **cron-job.org** (conta do Elias, job "Cripto Monitor - alertas", a cada 15 min, cabeçalho `Authorization`) porque o plano Hobby da Vercel só agenda 1x por dia | Só com `Authorization: Bearer <CRON_SECRET>` |
 | `/api/cron` | GET | Tarefa das 9h: busca cotações, grava `cotacoes_diarias` (retrato do dia) e `cotacoes_atuais`, confere alertas e manda o resumo no Telegram (falha do Telegram não derruba o retrato). Agenda em `vercel.json` (`0 12 * * *` UTC = 9h de Brasília; no plano Hobby pode atrasar até ~1h) | Só com `Authorization: Bearer <CRON_SECRET>` (o proxy não redireciona esta rota) |
 | `/login` | GET | Tela de login. `?proximo=/caminho` volta para lá depois de entrar | Só deslogado (logado vai para `/`) |
 | `entrar` (Server Action) | POST | Valida os campos, chama `signInWithPassword`, redireciona para `destinoSeguro(proximo)` | Qualquer um |
@@ -163,7 +164,7 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `unit/especialistas.test.ts` | Detecção da rede (inclusive domínio falso parecido), https obrigatório, recusa `javascript:`, validação de especialista e anotação |
 | `e2e/especialistas.spec.ts` | Cadastro (link inválido mantém o digitado), "Abrir perfil" com `target=_blank` + `noopener`, anotação vista pela moeda a partir do painel. Grava no Supabase real com marca e apaga no fim (desktop ZEC, celular AVAX) |
 | `unit/atualizacao.test.ts` | Senha do cron, cron livre do proxy, conversão para o banco, reserva quando a API cai |
-| `e2e/atualizacao.spec.ts` | Cron recusa sem senha; "Atualizar agora" mantém a tela e a aba |
+| `e2e/atualizacao.spec.ts` | Cron e cron dos alertas recusam sem senha (e o dos alertas responde 200 com a senha); "Atualizar agora" mantém a tela e a aba |
 | `unit/rotas.test.ts` | Redirecionamento e destino seguro |
 | `unit/login.test.ts` | Validação dos campos e tradução dos erros do Supabase |
 | `unit/moedas.test.ts`, `unit/variacao.test.tsx` | Lista de moedas e selo verde/vermelho |
@@ -185,6 +186,7 @@ Sem `E2E_EMAIL`/`E2E_SENHA`, os testes que precisam de login são **pulados**, n
 | Região | `gru1` (São Paulo), em `vercel.json`. A Binance bloqueia servidores dos EUA |
 | Variáveis na Vercel | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` (Production e Preview) |
 | Cron | `vercel.json` → `/api/cron` às 12:00 UTC (9h de Brasília). Ver execuções em Vercel → Settings → Cron Jobs |
+| Cron dos alertas | cron-job.org → `/api/cron/alertas` a cada 15 min. Ver execuções em cron-job.org → Cronjobs → History (tem que ser 200; 401 = `CRON_SECRET` errado) |
 | Deployment Protection | Os endereços internos (`cripto-monitor-<hash>-eliasqa-nascimento.vercel.app`) pedem login da Vercel; o domínio público acima não |
 
 **Publicar uma mudança:** testes verdes → merge na `main` → `git push`. Para testar o site publicado:
