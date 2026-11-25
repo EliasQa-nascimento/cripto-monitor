@@ -29,6 +29,8 @@ describe("proxy x cron", () => {
   it("outras rotas de API continuam exigindo login", () => {
     expect(decidirRedirecionamento("/api/outra", "", false)).toBe("/login?proximo=%2Fapi%2Foutra");
     expect(decidirRedirecionamento("/api/cronx", "", false)).toBe("/login?proximo=%2Fapi%2Fcronx");
+    // A rota dos alertas de 15 min fica sob /api/cron/ e tem a mesma proteção própria.
+    expect(decidirRedirecionamento("/api/cron/alertas", "", false)).toBeNull();
   });
 });
 

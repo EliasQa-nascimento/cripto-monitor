@@ -84,6 +84,16 @@ export async function verificarAlertas(cotacoes: readonly Cotacao[]): Promise<nu
   return disparados.length;
 }
 
+/** Quantos alertas ainda não dispararam (de todos os usuários). Barato: só conta. */
+export async function contarAlertasPendentes(): Promise<number> {
+  const { count, error } = await criarClienteAdmin()
+    .from("alertas")
+    .select("id", { count: "exact", head: true })
+    .is("disparado_em", null);
+  if (error) throw new Error(`Falha ao contar alertas: ${error.message}`);
+  return count ?? 0;
+}
+
 /** Resumo das 9h para quem conectou o Telegram e deixou o resumo ligado. */
 export async function enviarResumosDiarios(cotacoes: readonly Cotacao[], dataBr: string): Promise<number> {
   if (!telegramConfigurado()) return 0;

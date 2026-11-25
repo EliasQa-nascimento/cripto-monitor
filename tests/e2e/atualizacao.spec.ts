@@ -12,6 +12,27 @@ test("rota do cron recusa quem não tem a senha (F5)", async ({ request }) => {
   expect(senhaErrada.status()).toBe(401);
 });
 
+test("rota dos alertas de 15 min recusa sem senha e responde com a senha certa", async ({ request }) => {
+  const semSenha = await request.get("/api/cron/alertas", { maxRedirects: 0 });
+  expect(semSenha.status()).toBe(401);
+  const senhaErrada = await request.get("/api/cron/alertas", {
+    maxRedirects: 0,
+    headers: { Authorization: "Bearer senha-errada-mas-bem-comprida-000" },
+  });
+  expect(senhaErrada.status()).toBe(401);
+
+  // Com a senha certa (CRON_SECRET do .env.local): só confere alertas, não manda resumo.
+  test.skip(!process.env.CRON_SECRET, "sem CRON_SECRET no .env.local");
+  const certa = await request.get("/api/cron/alertas", {
+    maxRedirects: 0,
+    headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
+  });
+  expect(certa.status()).toBe(200);
+  const corpo = await certa.json();
+  expect(corpo.ok).toBe(true);
+  expect(typeof corpo.pendentes).toBe("number");
+});
+
 test("Atualizar agora busca de novo e mantém a tela inteira (F5)", async ({ page }) => {
   test.skip(!TEM_CREDENCIAIS, MOTIVO_SEM_CREDENCIAIS);
   await page.goto("/?janela=24h");
