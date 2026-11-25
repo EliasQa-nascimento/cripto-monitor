@@ -269,6 +269,25 @@ describe("especialistas e anotações (Etapa 6)", () => {
   });
 });
 
+describe("nomes_dos_usuarios (item 7)", () => {
+  it("logado recebe só id e nome de todos (sem o Telegram)", async () => {
+    await db.query("update perfis set telegram_chat_id = 123 where id = $1", [carlos]);
+    const r = await como(db, "authenticated", elias, (tx) =>
+      tx.query<Record<string, unknown>>("select * from nomes_dos_usuarios() order by nome"),
+    );
+    expect(r.rows).toEqual([
+      { id: carlos, nome: "carlos" },
+      { id: elias, nome: "elias" },
+    ]);
+  });
+
+  it("visitante sem login não consegue chamar", async () => {
+    await expect(
+      como(db, "anon", null, (tx) => tx.query("select * from nomes_dos_usuarios()")),
+    ).rejects.toThrow(/permission denied/);
+  });
+});
+
 describe("3ª pessoa", () => {
   it("ganha perfil próprio e não vê carteira, alertas nem perfil dos outros", async () => {
     const terceira = await criarUsuario(db, "terceira@exemplo.com");

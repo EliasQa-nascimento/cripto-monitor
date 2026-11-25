@@ -9,6 +9,7 @@ Guia passo a passo para criar o banco do Cripto Monitor no Supabase. Leva uns 15
 | `migrations/20261122000100_estrutura.sql` | Cria as tabelas, a visão `posicoes` e as regras automáticas (gatilhos) |
 | `migrations/20261122000200_seguranca_rls.sql` | Liga a segurança: cada usuário só vê o que é dele (RLS) |
 | `migrations/20261122000300_seed_moedas.sql` | Cadastra as 10 moedas |
+| `migrations/20261125000100_nomes_autores.sql` | Função `nomes_dos_usuarios()`: só id e nome de cada pessoa, para mostrar quem escreveu |
 | `verificar.sql` | Confere se tudo foi criado direito |
 | `consultas-uteis.sql` | Consultas prontas para o dia a dia (ver operações, lucro, alertas...) |
 
@@ -50,8 +51,9 @@ Guia passo a passo para criar o banco do Cripto Monitor no Supabase. Leva uns 15
    - Se aparecer um aviso de "destructive operation" por causa dos `drop ... if exists`, pode confirmar: eles só recriam regras deste projeto.
 4. Repita com `20261122000200_seguranca_rls.sql`.
 5. Repita com `20261122000300_seed_moedas.sql`.
+6. Repita com `20261125000100_nomes_autores.sql` (mostra o nome de quem escreveu cada anotação, sem expor o Telegram).
 
-> Errou a ordem ou rodou duas vezes? Não tem problema: os arquivos podem ser rodados de novo. É só rodar os 3 outra vez, na ordem.
+> Errou a ordem ou rodou duas vezes? Não tem problema: os arquivos podem ser rodados de novo. É só rodar todos outra vez, na ordem.
 
 ### 3. Criar os usuários
 1. Menu **Authentication → Users → Add user → Create new user**.

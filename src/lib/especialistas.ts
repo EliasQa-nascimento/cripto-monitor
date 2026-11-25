@@ -24,6 +24,8 @@ export type Especialista = {
   moedas: string[];
   observacao: string | null;
   ehMeu: boolean;
+  /** Nome de quem cadastrou (null se não deu para saber). */
+  autorNome: string | null;
 };
 
 export type Anotacao = {
@@ -36,6 +38,8 @@ export type Anotacao = {
   compartilhada: boolean;
   criadoEm: string;
   ehMinha: boolean;
+  /** Nome de quem escreveu (null se não deu para saber). */
+  autorNome: string | null;
 };
 
 /** Descobre a rede pelo endereço. */
@@ -71,7 +75,7 @@ export function normalizarUrl(texto: string): string | null {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const ehUuid = (v: string) => UUID.test(v);
 
-export type NovoEspecialista = Omit<Especialista, "id" | "ehMeu">;
+export type NovoEspecialista = Omit<Especialista, "id" | "ehMeu" | "autorNome">;
 
 export function validarEspecialista(campos: {
   nome: string;

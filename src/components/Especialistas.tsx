@@ -69,7 +69,7 @@ export async function Especialistas({ busca }: Props) {
                     )}
                     <DesdeAnotacao variacao={variacaoDesdeAnotacao(a.precoUsdNaHora, precoAgora.get(a.simbolo))} />
                     <span className="text-xs text-texto-suave">
-                      {a.ehMinha ? (a.compartilhada ? "🔓 compartilhada" : "🔒 só você") : "👥 de outra pessoa"}
+                      {a.ehMinha ? (a.compartilhada ? "🔓 compartilhada" : "🔒 só você") : `👥 de ${a.autorNome ?? "outra pessoa"}`}
                     </span>
                   </p>
                   <p className="whitespace-pre-wrap break-words">{a.texto}</p>
@@ -103,7 +103,7 @@ export async function Especialistas({ busca }: Props) {
                     <h3 className="font-bold">{e.nome}</h3>
                     <p className="text-sm text-texto-suave">
                       {NOME_PLATAFORMA[e.plataforma]}
-                      {!e.ehMeu && " · cadastrado por outra pessoa"}
+                      {!e.ehMeu && ` · cadastrado por ${e.autorNome ?? "outra pessoa"}`}
                     </p>
                   </div>
                   {e.ehMeu && <BotaoExcluir acao={excluirEspecialista} id={e.id} descricao={e.nome} />}
