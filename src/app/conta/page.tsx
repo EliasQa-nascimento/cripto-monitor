@@ -13,7 +13,7 @@ export default function PaginaConta() {
           Trocar senha
         </h2>
         <p className="mt-1 mb-5 text-sm text-texto-suave">
-          A senha é só sua: nem o outro usuário nem o administrador conseguem vê-la.
+          A senha é só sua: nem as outras pessoas do app nem o administrador conseguem vê-la.
         </p>
         <FormTrocarSenha />
       </section>

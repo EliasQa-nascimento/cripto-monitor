@@ -1,17 +1,17 @@
 # Manual do Usuário — Cripto Monitor
 
-> Última atualização: **22/11/2026**
+> Última atualização: **24/11/2026**
 
 ## O que é o app
 
-O Cripto Monitor mostra, num lugar só, como estão as criptomoedas que você e o Carlos acompanham:
+O Cripto Monitor mostra, num lugar só, como estão as criptomoedas que vocês acompanham:
 - o preço de cada uma em **dólar (US$)** e em **real (R$)**;
 - quanto ela **subiu ou caiu** nas últimas **4 horas** e nas últimas **24 horas**;
 - um **ranking** com as que mais subiram.
 
 > ⚠️ Os valores são **informativos** e **não são recomendação de investimento**. O app não compra nem vende nada e não pede senha de corretora.
 
-Só duas pessoas têm acesso: o Elias e o Carlos.
+Só tem acesso quem o Elias convidou: hoje são três pessoas (o Elias, o Carlos e a esposa do Carlos).
 
 ## Primeiro acesso
 
@@ -26,7 +26,7 @@ O endereço do app é **https://cripto-monitor-eta.vercel.app**. Ele abre no cel
 
 ![Tela de login](imagens/login.png)
 
-Não existe "criar conta": as duas contas já foram criadas pelo Elias. Depois de entrar pela primeira vez, **troque a senha** em "Minha conta" (veja "Trocar a senha"). Se esquecer a senha, fale com o Elias (veja "Problemas e soluções").
+Não existe "criar conta": quem cria as contas é o Elias, e ele te passa uma senha provisória. Depois de entrar pela primeira vez, **troque a senha** em "Minha conta" (veja "Trocar a senha"). Se esquecer a senha, fale com o Elias (veja "Problemas e soluções").
 
 ## Painel de cotações
 
@@ -88,7 +88,7 @@ Toque em **Carteira**, no menu do topo. Ali você registra o que comprou e vende
 **Excluir uma operação errada:** toque em **Excluir** na operação e confirme. Os totais são recalculados na hora.
 
 **Bom saber:**
-- Só você vê a sua carteira. O Carlos não vê a sua, e você não vê a dele.
+- Só você vê a sua carteira. Ninguém mais do app vê a sua, e você não vê a de ninguém.
 - O app não deixa vender mais do que você tem. Também não deixa excluir uma compra se isso deixar uma venda "sem cobertura": exclua a venda antes.
 - O preço médio considera só as compras. Vender não muda o preço médio do que sobrou; o lucro das vendas aparece como "Já realizado nas vendas".
 
@@ -104,12 +104,12 @@ O app não mostra os posts das redes, porque o Instagram não permite. Ele guard
 3. Marque as **moedas** que ele costuma comentar.
 4. Toque em **Cadastrar**.
 
-A lista de especialistas é **dos dois**: o que você cadastra, o Carlos também vê. Só quem cadastrou pode excluir.
+A lista de especialistas é **de todos**: o que você cadastra, as outras pessoas do app também veem (aparece "cadastrado por outra pessoa"). Só quem cadastrou pode excluir.
 
 **Fazer uma anotação** (ex.: "Fulano disse que SOL pode testar US$ 80"):
 1. Escolha a **moeda** e, se quiser, **quem disse**.
 2. Escreva a anotação.
-3. Marque **Compartilhar com o outro usuário** se quiser que o Carlos veja. Sem marcar, só você vê (🔒).
+3. Marque **Compartilhar com todos do app** se quiser que todo mundo veja (aparece 🔓 para você e "👥 de outra pessoa" para os outros). Sem marcar, só você vê (🔒).
 4. Toque em **Salvar anotação**. O app guarda junto o **preço da moeda naquele momento**, para depois você comparar.
 
 **Ver por moeda:** use os botões de moeda no topo da página, ou toque em **📝 Anotações** no cartão da moeda, no painel.
@@ -141,7 +141,7 @@ Quando o preço passar do valor, chega uma mensagem no Telegram, e o alerta vai 
 2. Digite a **senha atual**, a **nova senha** e repita a nova.
 3. Toque em **Trocar senha**. Aparece "✅ Senha trocada".
 
-A nova senha precisa ter pelo menos 8 caracteres, com letras e números. Ela é só sua: o outro usuário não vê, e o Elias também não, nem no painel do Supabase. **No primeiro acesso, troque a senha que o Elias te passou.**
+A nova senha precisa ter pelo menos 8 caracteres, com letras e números. Ela é só sua: as outras pessoas do app não veem, e o Elias também não, nem no painel do Supabase. **No primeiro acesso, troque a senha que o Elias te passou.**
 
 ## Sair
 
@@ -151,8 +151,8 @@ Sair num aparelho **não** desconecta os outros: se você sair no computador, o 
 
 ## Perguntas frequentes
 
-**1. O Carlos consegue ver as minhas compras?**
-Não. Cada um vê só o que é seu, e isso é garantido pelo próprio banco de dados.
+**1. As outras pessoas do app conseguem ver as minhas compras?**
+Não. Cada um vê só a própria carteira e os próprios alertas, e isso é garantido pelo próprio banco de dados. O que é de todos: a lista de especialistas e as anotações que você marcar como compartilhadas.
 
 **2. Por que o USDT aparece um pouco acima de US$ 1?**
 O USDT é feito para valer cerca de US$ 1. No fim de semana, a cotação do dólar usada pelo app fica parada desde sexta, então a conta pode dar US$ 1,02 ou 1,03. Não é erro.

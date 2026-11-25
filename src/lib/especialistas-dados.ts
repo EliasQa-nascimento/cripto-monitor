@@ -3,7 +3,7 @@ import { obterUsuario } from "./auth";
 import type { Anotacao, Especialista, Plataforma } from "./especialistas";
 import { criarClienteServidor } from "./supabase/servidor";
 
-/** Lista compartilhada (os dois veem). `ehMeu` decide quem pode excluir. */
+/** Lista compartilhada (todos veem). `ehMeu` decide quem pode excluir. */
 export async function listarEspecialistas(): Promise<Especialista[]> {
   const { id: eu } = await obterUsuario();
   const supabase = await criarClienteServidor();
@@ -23,7 +23,7 @@ export async function listarEspecialistas(): Promise<Especialista[]> {
   }));
 }
 
-/** Anotações minhas + as compartilhadas pelo outro (o RLS filtra). Opcional: só de uma moeda. */
+/** Anotações minhas + as compartilhadas pelos outros (o RLS filtra). Opcional: só de uma moeda. */
 export async function listarAnotacoes(simbolo?: string): Promise<Anotacao[]> {
   const { id: eu } = await obterUsuario();
   const supabase = await criarClienteServidor();

@@ -15,7 +15,7 @@ export default function PaginaLogin() {
           Suas criptos em <span className="text-primaria">US$ e R$</span>, num só lugar
         </p>
         <p className="mt-3 text-sm text-texto-suave sm:text-base">
-          Cotações, carteira e alertas no Telegram para o Elias e o Carlos.
+          Cotações, carteira e alertas no Telegram, com acesso só para convidados.
         </p>
       </div>
 

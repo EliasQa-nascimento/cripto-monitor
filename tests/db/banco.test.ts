@@ -240,7 +240,7 @@ describe("especialistas e anotações (Etapa 6)", () => {
     ).rejects.toThrow(/check constraint/);
   });
 
-  it("anotação privada só o dono vê; compartilhada os dois veem", async () => {
+  it("anotação privada só o dono vê; compartilhada todos veem", async () => {
     await como(db, "authenticated", elias, (tx) =>
       tx.query(
         "insert into anotacoes (simbolo, texto, compartilhada) values ('SOL', 'privada', false), ('SOL', 'publica', true)",
@@ -250,5 +250,50 @@ describe("especialistas e anotações (Etapa 6)", () => {
     expect(doCarlos.rows).toEqual([{ texto: "publica" }]);
     const doElias = await como(db, "authenticated", elias, (tx) => tx.query("select texto from anotacoes"));
     expect(doElias.rows).toHaveLength(2);
+  });
+});
+
+describe("3ª pessoa", () => {
+  it("ganha perfil próprio e não vê carteira, alertas nem perfil dos outros", async () => {
+    const terceira = await criarUsuario(db, "terceira@exemplo.com");
+    await comprar(elias, "BTC", 1, 50_000);
+    await comprar(carlos, "ETH", 2, 3_000);
+    await como(db, "authenticated", carlos, (tx) =>
+      tx.query("insert into alertas (simbolo, direcao, preco_alvo_usd) values ('BTC', 'acima', 120000)"),
+    );
+
+    const ver = (tabela: string) =>
+      como(db, "authenticated", terceira, (tx) => tx.query(`select * from ${tabela}`));
+    expect((await ver("operacoes")).rows).toHaveLength(0);
+    expect((await ver("posicoes")).rows).toHaveLength(0);
+    expect((await ver("alertas")).rows).toHaveLength(0);
+    expect((await ver("perfis")).rows).toEqual([expect.objectContaining({ id: terceira, nome: "terceira" })]);
+
+    // E a carteira dela também fica só dela.
+    await comprar(terceira, "SOL", 3, 100);
+    const doElias = await como(db, "authenticated", elias, (tx) =>
+      tx.query("select * from operacoes where simbolo = 'SOL'"),
+    );
+    expect(doElias.rows).toHaveLength(0);
+  });
+
+  it("vê os especialistas e as anotações compartilhadas de todos, mas não as privadas", async () => {
+    const terceira = await criarUsuario(db, "terceira@exemplo.com");
+    await como(db, "authenticated", elias, (tx) =>
+      tx.query("insert into especialistas (nome, url) values ('Fulano', 'https://instagram.com/fulano')"),
+    );
+    await como(db, "authenticated", elias, (tx) =>
+      tx.query("insert into anotacoes (simbolo, texto, compartilhada) values ('SOL', 'do elias', true), ('SOL', 'secreta', false)"),
+    );
+    await como(db, "authenticated", carlos, (tx) =>
+      tx.query("insert into anotacoes (simbolo, texto, compartilhada) values ('BTC', 'do carlos', true)"),
+    );
+
+    const esp = await como(db, "authenticated", terceira, (tx) => tx.query("select nome from especialistas"));
+    expect(esp.rows).toEqual([{ nome: "Fulano" }]);
+    const notas = await como(db, "authenticated", terceira, (tx) =>
+      tx.query<{ texto: string }>("select texto from anotacoes order by texto"),
+    );
+    expect(notas.rows.map((n) => n.texto)).toEqual(["do carlos", "do elias"]);
   });
 });

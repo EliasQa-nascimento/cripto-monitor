@@ -1,7 +1,7 @@
 -- =====================================================================
 -- CONSULTAS ÚTEIS: copie só o bloco que precisar para o SQL Editor.
 -- ATENÇÃO: no SQL Editor você é administrador e o RLS NÃO filtra nada:
--- você vê os dados dos dois usuários. Por isso as consultas filtram por e-mail.
+-- você vê os dados de todos os usuários. Por isso as consultas filtram por e-mail.
 -- Troque 'seu-email@exemplo.com' pelo e-mail de verdade.
 -- =====================================================================
 

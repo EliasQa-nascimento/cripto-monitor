@@ -71,7 +71,7 @@ export function FormAnotacao({ especialistas, moedaInicial }: Props) {
 
       <label className="flex min-h-11 cursor-pointer items-center gap-2">
         <input type="checkbox" name="compartilhada" defaultChecked={c.compartilhada === true} className="h-5 w-5" />
-        <span className="text-sm">Compartilhar com o outro usuário</span>
+        <span className="text-sm">Compartilhar com todos do app</span>
       </label>
 
       <p aria-live="polite" className="min-h-5 text-sm font-semibold">

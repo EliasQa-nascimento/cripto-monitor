@@ -28,7 +28,7 @@ order by e.tipo desc, e.item;
 select count(*) as total_moedas, string_agg(simbolo, ', ' order by simbolo) as moedas
 from public.moedas;
 
--- Deve mostrar 1 perfil por usuário criado (Elias e Carlos).
+-- Deve mostrar 1 perfil por usuário criado.
 select p.nome, u.email, p.telegram_chat_id
 from public.perfis p
 join auth.users u on u.id = p.id;

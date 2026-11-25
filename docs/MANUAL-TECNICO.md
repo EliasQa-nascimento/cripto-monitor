@@ -4,7 +4,7 @@
 
 ## 1. Visão geral
 
-Site para **duas pessoas** (Elias e Carlos) acompanharem uma lista fixa de criptomoedas: preço em USD e BRL, variação de 4h e 24h e um ranking das que mais subiram. O acesso exige login. Carteira, especialistas, atualização das 9h e alertas no Telegram vêm nas próximas etapas (ver [PROJETO.md](../PROJETO.md), seção 8).
+Site para **poucas pessoas convidadas** (hoje 3: Elias, Carlos e a esposa do Carlos) acompanharem uma lista fixa de criptomoedas: preço em USD e BRL, variação de 4h e 24h e um ranking das que mais subiram. O acesso exige login. Carteira, especialistas, atualização das 9h e alertas no Telegram vêm nas próximas etapas (ver [PROJETO.md](../PROJETO.md), seção 8).
 
 O sistema **só consulta** dados públicos. Ele não se conecta a corretoras e não compra nem vende nada.
 
@@ -98,7 +98,7 @@ No PowerShell do Elias use `npm.cmd`/`npx.cmd`, porque o `npm.ps1` é bloqueado.
 | `SUPABASE_SERVICE_ROLE_KEY` | API Keys → *secret*. Ignora o RLS: só no servidor | Gravar cotações (reserva e cron) |
 | `TELEGRAM_BOT_TOKEN` | @BotFather → `/newbot` | Alertas, resumo das 9h e o código de conexão |
 | `CRON_SECRET` | texto longo aleatório (mínimo 16; o nosso tem 48) | Senha da rota `/api/cron`. A Vercel envia sozinha no cron |
-| `E2E_EMAIL` / `E2E_SENHA` | um dos 2 usuários | Só os testes E2E |
+| `E2E_EMAIL` / `E2E_SENHA` | um dos usuários | Só os testes E2E |
 
 ## 6. Banco de dados
 
@@ -111,8 +111,8 @@ O detalhe completo (tabelas, regras e consultas) está em [supabase/COMO-USAR.md
 | `operacoes` + visão `posicoes` | Compras/vendas, preço médio | Cada um as suas |
 | `alertas` | Alertas de preço | Cada um os seus |
 | `cotacoes_atuais`, `cotacoes_diarias` | Último preço e retrato das 9h | Logados leem; só o servidor grava |
-| `especialistas` | Atalhos para perfis | Os dois leem; cada um edita o seu |
-| `anotacoes` | Anotações por moeda | Privada, ou dos dois se `compartilhada` |
+| `especialistas` | Atalhos para perfis | Todos leem; cada um edita o seu |
+| `anotacoes` | Anotações por moeda | Privada, ou de todos se `compartilhada` |
 
 Regras no próprio banco: não deixa vender mais do que se tem, não aceita moeda fora da lista, ninguém troca o dono de um registro e visitante sem login não lê nada.
 
@@ -201,7 +201,7 @@ $env:E2E_BASE_URL='https://cripto-monitor-eta.vercel.app'; npx.cmd playwright te
 |---|---|
 | `data-api.binance.vision` em vez de `api.binance.com` | Dados públicos, sem chave e com menos bloqueio por região |
 | Supabase Auth + RLS | Login pronto, e o isolamento entre usuários é garantido no banco, mesmo se o app tiver bug |
-| Sem cadastro público | São só 2 usuários, criados no painel; o sign-up está desligado |
+| Sem cadastro público | Só convidados (hoje 3), criados no painel; o sign-up está desligado. Nova pessoa: `supabase/COMO-USAR.md`, passo 3 |
 | `getClaims()` em vez de `getSession()` | Valida a assinatura do token; o `getSession` confia no cookie |
 | Proxy + `obterUsuario()` (duas travas) | Recomendação do Next 16: o proxy sozinho não protege Server Actions se o matcher mudar |
 | `connection()` antes de cookies e Supabase | Com Cache Components, ler a hora ou a sessão fora do acesso real quebra o build ou gera "blocking-prerender" |

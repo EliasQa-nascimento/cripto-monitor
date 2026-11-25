@@ -6,7 +6,7 @@
 
 ## 1. Visão
 
-Um mini sistema web para **duas pessoas** (Elias e Carlos) acompanharem uma lista fixa de criptomoedas: ver quais mais subiram em 4h e 24h, em dólar e real, registrar as próprias compras e vendas e receber alertas de preço no celular.
+Um mini sistema web para **poucas pessoas convidadas** (Elias, Carlos e a esposa do Carlos) acompanharem uma lista fixa de criptomoedas: ver quais mais subiram em 4h e 24h, em dólar e real, registrar as próprias compras e vendas e receber alertas de preço no celular.
 
 > ⚠️ O sistema **só consulta e mostra** informações. Ele não compra, não vende e não se conecta a corretoras (não pede senha nem chave de API de corretora).
 > Os números exibidos são **informativos e não são recomendação de investimento**.
@@ -15,7 +15,7 @@ Um mini sistema web para **duas pessoas** (Elias e Carlos) acompanharem uma list
 
 | Item | Detalhe |
 |---|---|
-| Usuários | 2 pessoas (Elias e Carlos), cada uma com seu login |
+| Usuários | 3 pessoas convidadas (Elias, Carlos e a esposa do Carlos; a 3ª entrou em 24/11/2026), cada uma com seu login |
 | Perfil de investidor | Arrojado |
 | Uso | Celular e computador (layout responsivo) |
 | Futuro | Talvez abrir como produto para outras pessoas (fora do escopo agora) |
@@ -50,11 +50,11 @@ A lista deve ficar **num único arquivo de configuração** (`src/lib/moedas.ts`
 - **Dado** que estou na aba "4h", **quando** a tela carrega, **então** as moedas aparecem ordenadas da maior para a menor alta % nas últimas 4 horas.
 - **Dado** que troco para a aba "24h", **então** a ordem passa a usar a variação de 24 horas.
 
-### F3 — Login (2 usuários)
+### F3 — Login (só convidados)
 - **Dado** que não estou logado, **quando** acesso qualquer página, **então** sou levado à tela de login.
 - **Dado** que entro com e-mail e senha válidos, **então** vejo o painel.
 - **Dado** que sou o usuário A, **então** nunca vejo operações ou alertas do usuário B (garantido no banco por RLS).
-- Não existe cadastro público: os 2 usuários são criados manualmente no painel do Supabase.
+- Não existe cadastro público: os usuários são criados manualmente no painel do Supabase.
 
 ### F4 — Carteira (registro de operações)
 - **Dado** que estou logado, **quando** registro uma operação (moeda, compra/venda, quantidade, preço pago em USD, data), **então** ela aparece na minha lista de operações.

@@ -16,15 +16,15 @@ Guia passo a passo para criar o banco do Cripto Monitor no Supabase. Leva uns 15
 
 | Tabela | Guarda | Quem vê |
 |---|---|---|
-| `moedas` | A lista de moedas monitoradas | Os dois (só leitura) |
+| `moedas` | A lista de moedas monitoradas | Todos (só leitura) |
 | `perfis` | Nome e `chat_id` do Telegram de cada um, criado sozinho | Cada um vê só o seu |
 | `operacoes` | Compras e vendas | Cada um vê só as suas |
 | `posicoes` *(visão)* | Quantidade e preço médio por moeda, calculados das operações | Cada um vê só as suas |
 | `alertas` | "Avise quando BTC passar de X" | Cada um vê só os seus |
-| `cotacoes_atuais` | Último preço de cada moeda (reserva para quando a API cair) | Os dois (só leitura) |
-| `cotacoes_diarias` | O "retrato" das 9h, um por moeda por dia | Os dois (só leitura) |
-| `especialistas` | Atalhos para perfis do Instagram, YouTube etc. | Os dois veem; cada um edita só o que cadastrou |
-| `anotacoes` | "Fulano disse X sobre o SOL" | Privada, ou dos dois se marcar "compartilhada" |
+| `cotacoes_atuais` | Último preço de cada moeda (reserva para quando a API cair) | Todos (só leitura) |
+| `cotacoes_diarias` | O "retrato" das 9h, um por moeda por dia | Todos (só leitura) |
+| `especialistas` | Atalhos para perfis do Instagram, YouTube etc. | Todos veem; cada um edita só o que cadastrou |
+| `anotacoes` | "Fulano disse X sobre o SOL" | Privada, ou de todos se marcar "compartilhada" |
 
 **Regras que o próprio banco garante, mesmo se o app tiver bug:**
 - Ninguém vende mais do que tem. Apagar uma compra que deixaria o saldo negativo também é recusado.
@@ -53,7 +53,7 @@ Guia passo a passo para criar o banco do Cripto Monitor no Supabase. Leva uns 15
 
 > Errou a ordem ou rodou duas vezes? Não tem problema: os arquivos podem ser rodados de novo. É só rodar os 3 outra vez, na ordem.
 
-### 3. Criar os 2 usuários
+### 3. Criar os usuários
 1. Menu **Authentication → Users → Add user → Create new user**.
 2. Coloque o e-mail e uma senha, e marque **Auto Confirm User**.
 3. Repita para o Carlos.
@@ -61,11 +61,13 @@ Guia passo a passo para criar o banco do Cripto Monitor no Supabase. Leva uns 15
 
 O perfil de cada um é criado sozinho, com o nome pegando a parte do e-mail antes do `@`. Para trocar, use a consulta 2 de `consultas-uteis.sql`.
 
+**Pessoa nova depois (ex.: a 3ª, em 24/11/2026):** repita os passos 1 e 2 só para ela, com uma **senha provisória**. Não precisa religar o cadastro público: criar pelo painel funciona com ele desligado. Mande o e-mail e a senha para a pessoa em particular; no primeiro acesso ela troca a senha em **Minha conta** e conecta o próprio Telegram em **Alertas**. A carteira e os alertas dela já nascem isolados (RLS); especialistas e anotações compartilhadas são de todos.
+
 ### 4. Conferir
 Cole `verificar.sql` no SQL Editor e rode. O resultado esperado é:
 - as 8 tabelas com `existe = OK` e `rls = OK`, cada uma com pelo menos 1 regra;
 - 10 moedas;
-- 2 perfis (você e o Carlos).
+- 1 perfil por pessoa cadastrada.
 
 ### 5. Ligar o app ao banco
 1. Menu **Project Settings → API Keys** (ou **API**).
@@ -81,7 +83,7 @@ Cole `verificar.sql` no SQL Editor e rode. O resultado esperado é:
 
 Abra `consultas-uteis.sql`, copie **só o bloco** que precisa, troque `seu-email@exemplo.com` pelo e-mail de verdade e rode.
 
-> ⚠️ **No SQL Editor você é administrador.** O RLS não se aplica ali e você enxerga os dados dos dois. Por isso todas as consultas filtram por e-mail. No app, cada um continua vendo só o que é seu.
+> ⚠️ **No SQL Editor você é administrador.** O RLS não se aplica ali e você enxerga os dados de todos. Por isso todas as consultas filtram por e-mail. No app, cada um continua vendo só o que é seu.
 
 | # | Consulta | Quando usar |
 |---|---|---|

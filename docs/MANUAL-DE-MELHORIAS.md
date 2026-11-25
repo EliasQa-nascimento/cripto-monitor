@@ -24,7 +24,7 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 8 | Comparar o preço da anotação com o de hoje ("+12% desde a dica") | Avaliar especialistas | P | Média |
 | 9 | Alertas mais frequentes: agendador externo grátis (ex.: cron-job.org) chamando uma rota só de verificação de alertas a cada 15 min | Alertas mais perto do tempo real (hoje: 9h + uso do app) | P | Média |
 | 10 | Reativar um alerta já disparado com um toque | Não precisar criar de novo | P | Baixa |
-| 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando os dois abrem ao mesmo tempo | P | Baixa |
+| 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando vários abrem ao mesmo tempo | P | Baixa |
 | 11 | ~~Medidor "Medo e Ganância" no Início~~ **Feito em 22/11/2026** (alternative.me) | Termômetro do mercado, como nos apps de corretora | M | — |
 | 12 | ~~Mini gráfico de 24h em cada moeda e no resumo da carteira~~ **Feito em 22/11/2026** (klines 1h da Binance; USDT fica sem, pois o par é em reais) | Ver a tendência sem abrir outro app | M | — |
 
@@ -48,7 +48,7 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 
 ## Segurança e desempenho
 
-- ✅ Duas travas de login (proxy + servidor) e RLS no banco. O isolamento entre Elias e Carlos é testado em `tests/db/banco.test.ts`.
+- ✅ Duas travas de login (proxy + servidor) e RLS no banco. O isolamento entre as pessoas (inclusive com 3) é testado em `tests/db/banco.test.ts`.
 - ✅ Cadastro público desligado no Supabase; mensagem de erro de login que não revela e-mails; redirecionamento pós-login só para caminhos internos.
 - ✅ `.env.local` e a sessão salva dos testes (`playwright/.auth/`) estão no `.gitignore`.
 - ⚠️ `SUPABASE_SERVICE_ROLE_KEY` ignora o RLS: usada só em `src/lib/supabase/admin.ts`, protegido por `server-only`, e só para gravar cotações.
@@ -57,7 +57,7 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 - ✅ Cabeçalhos de segurança em `next.config.ts`: CSP parcial (`frame-ancestors 'none'`, `base-uri`, `form-action`, `object-src`), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS.
 - ✅ Região da Vercel fixada em São Paulo (`gru1`, em `vercel.json`), porque a Binance bloqueia os EUA.
 - ⚠️ CSP completa (com `script-src` e nonce) ainda não: exige renderização com nonce no Next. Avaliar quando o app crescer.
-- ⚠️ LGPD: o usuário ainda não consegue apagar os próprios dados pela tela (hoje só pelo painel do Supabase). Aceitável com 2 usuários conhecidos; obrigatório se abrir para outras pessoas.
+- ⚠️ LGPD: o usuário ainda não consegue apagar os próprios dados pela tela (hoje só pelo painel do Supabase). Aceitável com poucas pessoas conhecidas (hoje 3); obrigatório se abrir para outras pessoas.
 - Desempenho: cada abertura do painel faz 3 chamadas externas (Binance 4h, Binance 24h, câmbio) em paralelo, ~1–2 s.
 
 ## Histórico
