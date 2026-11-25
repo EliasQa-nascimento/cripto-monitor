@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { alternarResumo, desconectarTelegram, excluirAlerta } from "@/app/alertas/acoes";
+import { alternarResumo, desconectarTelegram, excluirAlerta, reativarAlerta } from "@/app/alertas/acoes";
 import { codigoConexao } from "@/lib/alertas";
 import { listarAlertas } from "@/lib/alertas-servidor";
 import { obterUsuario } from "@/lib/auth";
@@ -101,7 +101,17 @@ export async function Alertas() {
                 : "Aguardando"}
           </p>
         </div>
-        <BotaoExcluir acao={excluirAlerta} id={a.id} descricao={descricao} />
+        <div className="flex items-center gap-2">
+          {a.disparadoEm && (
+            <form action={reativarAlerta}>
+              <input type="hidden" name="id" value={a.id} />
+              <button type="submit" className="aba-3d min-h-11 text-sm" aria-label={`Reativar ${descricao}`}>
+                ↺ Reativar
+              </button>
+            </form>
+          )}
+          <BotaoExcluir acao={excluirAlerta} id={a.id} descricao={descricao} />
+        </div>
       </li>
     );
   };
@@ -121,8 +131,8 @@ export async function Alertas() {
           <ul className="mt-3 flex flex-col gap-3">{pendentes.map(item)}</ul>
         )}
         <p className="mt-2 text-xs text-texto-suave">
-          Os alertas são conferidos às 9h, ao tocar em &quot;Atualizar agora&quot; e quando alguém abre o app (no
-          máximo 1 vez por minuto). Não é em tempo real.
+          Os alertas são conferidos a cada 15 minutos, mesmo com o app fechado (e também quando alguém abre o
+          app). O aviso chega em até uns 15 minutos depois de o preço passar do valor.
         </p>
       </section>
 
@@ -132,6 +142,10 @@ export async function Alertas() {
             Já disparados ({disparados.length})
           </h2>
           <ul className="mt-3 flex flex-col gap-3">{disparados.map(item)}</ul>
+          <p className="mt-2 text-xs text-texto-suave">
+            &quot;Reativar&quot; volta o alerta para Esperando. Se o preço ainda estiver do lado do alvo, ele avisa de
+            novo na próxima conferência.
+          </p>
         </section>
       )}
     </div>

@@ -214,6 +214,22 @@ describe("alertas", () => {
     const r = await como(db, "authenticated", carlos, (tx) => tx.query("select * from alertas"));
     expect(r.rows).toHaveLength(0);
   });
+
+  it("reativar (item 10): o dono volta o disparado para pendente; outra pessoa não consegue", async () => {
+    const { rows } = await como(db, "authenticated", elias, (tx) =>
+      tx.query<{ id: string }>(
+        "insert into alertas (simbolo, direcao, preco_alvo_usd, disparado_em) values ('BTC', 'acima', 1, now()) returning id",
+      ),
+    );
+    const id = rows[0].id;
+    const reativar = (uid: string) =>
+      como(db, "authenticated", uid, (tx) => tx.query("update alertas set disparado_em = null where id = $1", [id]));
+
+    expect((await reativar(carlos)).affectedRows).toBe(0);
+    expect((await reativar(elias)).affectedRows).toBe(1);
+    const r = await db.query<{ disparado_em: string | null }>("select disparado_em from alertas where id = $1", [id]);
+    expect(r.rows[0].disparado_em).toBeNull();
+  });
 });
 
 describe("especialistas e anotações (Etapa 6)", () => {

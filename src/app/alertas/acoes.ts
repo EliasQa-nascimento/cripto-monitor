@@ -52,6 +52,17 @@ export async function excluirAlerta(_a: { erro: string | null }, form: FormData)
   return { erro: null };
 }
 
+/** Item 10: volta um alerta já disparado para "Esperando" (o RLS só deixa mexer nos próprios). */
+export async function reativarAlerta(form: FormData) {
+  await obterUsuario();
+  const id = String(form.get("id") ?? "");
+  if (!ehUuid(id)) return;
+  const supabase = await criarClienteServidor();
+  const { error } = await supabase.from("alertas").update({ disparado_em: null }).eq("id", id);
+  if (error) console.error("[alertas] falha ao reativar:", error.code, error.message);
+  refresh();
+}
+
 export type EstadoTelegram = { erro: string | null; sucesso: string | null };
 
 /** Procura o "/start <código>" que a pessoa mandou ao bot e guarda o chat dela no perfil. */
