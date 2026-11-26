@@ -1,6 +1,6 @@
 # Manual Técnico — Cripto Monitor
 
-> Última atualização: **22/11/2026** (Etapa 4, Login, concluída)
+> Última atualização: **25/11/2026** (itens 4, 7, 8 e 10 do Manual de Melhorias)
 
 ## 1. Visão geral
 
@@ -107,7 +107,7 @@ O detalhe completo (tabelas, regras e consultas) está em [supabase/COMO-USAR.md
 | Tabela | Guarda | Acesso (RLS) |
 |---|---|---|
 | `moedas` | Lista de moedas (espelho de `src/lib/moedas.ts`) | Logados leem |
-| `perfis` | Nome e `chat_id` do Telegram; criado por gatilho ao criar o usuário | Cada um o seu |
+| `perfis` | Nome e `chat_id` do Telegram; criado por gatilho ao criar o usuário | Cada um o seu. Os nomes de todos saem pela função `nomes_dos_usuarios()` (security definer, só id e nome, só para logados; migração `20261125000100`) |
 | `operacoes` + visão `posicoes` | Compras/vendas, preço médio | Cada um as suas |
 | `alertas` | Alertas de preço | Cada um os seus |
 | `cotacoes_atuais`, `cotacoes_diarias` | Último preço e retrato das 9h | Logados leem; só o servidor grava |
@@ -132,8 +132,9 @@ Regras no próprio banco: não deixa vender mais do que se tem, não aceita moed
 | `excluirOperacao` (Server Action) | POST | `obterUsuario` → delete por `id` (UUID validado) → `refresh()` | Logado (RLS: só o próprio) |
 | `/especialistas` | GET | Especialistas (lista compartilhada) e anotações. `?moeda=SOL` filtra os dois | Logado |
 | `cadastrarEspecialista` / `excluirEspecialista` | POST | Valida (`src/lib/especialistas.ts`: https obrigatório, rede detectada pelo link) e grava; excluir só o próprio (RLS; `count = 0` → "Só quem cadastrou pode excluir") | Logado |
-| `criarAnotacao` / `excluirAnotacao` | POST | Grava com o preço da reserva (`cotacoes_atuais`) no campo `preco_usd_na_hora`; privada salvo se `compartilhada` | Logado |
+| `criarAnotacao` / `excluirAnotacao` | POST | Grava com o preço da reserva (`cotacoes_atuais`) no campo `preco_usd_na_hora`; privada salvo se `compartilhada`. A lista mostra `variacaoDesdeAnotacao()` contra `cotacoes_atuais` e o nome do autor | Logado |
 | `/alertas` | GET | Telegram (conectar, resumo liga/desliga, desconectar), novo alerta com preço atual, pendentes e disparados | Logado |
+| `reativarAlerta` | POST | `disparado_em = null` no próprio alerta (RLS) → volta para Esperando | Logado |
 | `criarAlerta` / `excluirAlerta` | POST | Valida (`src/lib/alertas.ts`) e grava em `alertas` (RLS: só o próprio) | Logado |
 | `conectarTelegram` | POST | `getUpdates` do bot, acha o `/start <código>` (HMAC do id do usuário com o token) em conversa privada e grava `perfis.telegram_chat_id` | Logado |
 | `atualizarAgora` (Server Action) | POST | Botão "Atualizar agora": `obterUsuario` → `refresh()` (a tela busca as cotações de novo) | Logado |

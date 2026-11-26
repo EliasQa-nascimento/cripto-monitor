@@ -1,7 +1,7 @@
 # Manual de Melhorias — Cripto Monitor
 
-> Última atualização: **22/11/2026**
-> Versão atual: **0.1.0**, com as Etapas 1 a 4 prontas (esqueleto, cotações, ranking e login). Publicado em https://cripto-monitor-eta.vercel.app.
+> Última atualização: **25/11/2026**
+> Versão atual: MVP completo (Etapas 1 a 9) + melhorias de 22 a 25/11/2026, para 3 pessoas convidadas. Publicado em https://cripto-monitor-eta.vercel.app.
 
 ## Bugs conhecidos
 
@@ -18,13 +18,13 @@ Comportamento esperado que parece bug: o USDT fica a ~US$ 1,03 no fim de semana 
 | 1 | Confirmar a 10ª moeda com o Carlos (HYPE já confirmada em 22/11/2026) | Lista certa | P | Alta |
 | 2 | Cadastrar o endereço publicado no Supabase (Authentication → URL Configuration → Site URL) | Necessário para e-mails de "esqueci a senha" (melhoria 3) | P | Média |
 | 3 | "Esqueci minha senha" na tela de login (a troca com login já existe em "Minha conta", desde 22/11/2026). Precisa de SMTP próprio (ex.: Resend): o e-mail grátis do Supabase só envia para membros da equipe do projeto | Não depender do Elias quando alguém esquecer a senha | M | Média |
-| 4 | Navegar nas abas 4h/24h com as setas do teclado (padrão de tablist) | Acessibilidade | P | Baixa |
+| 4 | ✅ Feito em 25/11/2026: setas, Home e End trocam a aba 4h/24h (padrão de tablist) | Acessibilidade | P | — |
 | 5 | Gráfico com o histórico das 9h (`cotacoes_diarias`) | Ver a evolução de cada moeda | M | Baixa |
-| 7 | Mostrar o nome de quem cadastrou (hoje aparece "outro usuário": o RLS de `perfis` só deixa ler o próprio) | Mais claro | P | Baixa |
-| 8 | Comparar o preço da anotação com o de hoje ("+12% desde a dica") | Avaliar especialistas | P | Média |
+| 7 | ✅ Feito em 25/11/2026: "👥 de Carlos" / "cadastrado por Carlos", pela função `nomes_dos_usuarios()` (só id e nome; o Telegram continua escondido) | Mais claro | P | — |
+| 8 | ✅ Feito em 25/11/2026: "▲ +12,00% desde a anotação" em cada anotação com preço da hora | Avaliar especialistas | P | — |
 | 9 | ✅ Feito em 24/11/2026: alertas a cada 15 min (cron-job.org chamando `/api/cron/alertas`) | Alertas mais perto do tempo real | P | — |
-| 10 | Reativar um alerta já disparado com um toque | Não precisar criar de novo | P | Baixa |
-| 6 | Guardar a cotação em cache por alguns segundos | Menos chamadas à Binance quando vários abrem ao mesmo tempo | P | Baixa |
+| 10 | ✅ Feito em 25/11/2026: botão "↺ Reativar" nos alertas disparados | Não precisar criar de novo | P | — |
+| 6 | Guardar a cotação em cache por alguns segundos. **Adiado em 25/11/2026:** com 3 pessoas o ganho é mínimo, a memória da Vercel não é compartilhada entre instâncias e o cache atrapalharia o "Atualizar agora" (teria que ser ignorado nele). Rever se o app crescer | Menos chamadas à Binance quando vários abrem ao mesmo tempo | P | Baixa |
 | 11 | ~~Medidor "Medo e Ganância" no Início~~ **Feito em 22/11/2026** (alternative.me) | Termômetro do mercado, como nos apps de corretora | M | — |
 | 12 | ~~Mini gráfico de 24h em cada moeda e no resumo da carteira~~ **Feito em 22/11/2026** (klines 1h da Binance; USDT fica sem, pois o par é em reais) | Ver a tendência sem abrir outro app | M | — |
 
@@ -76,4 +76,5 @@ Fora do plano por enquanto: gráficos históricos e abrir para outros usuários 
 | 22/11/2026 | Etapa 6: especialistas (atalhos compartilhados) e anotações por moeda (privadas ou compartilhadas, com preço da hora); link "Anotações" no cartão do painel |
 | 22/11/2026 | Etapa 7: botão "Atualizar agora", cron das 9h com retrato diário e reserva de cotações no banco (corrige o bug do aviso "desatualizado" só em memória) |
 | 22/11/2026 | Etapa 5: carteira (registrar compra/venda, preço médio, lucro realizado e não realizado, excluir com confirmação) e menu Painel/Carteira |
+| 25/11/2026 | Itens 4, 7, 8 e 10: setas nas abas do ranking, nome de quem escreveu, "% desde a anotação" e "Reativar" alerta. Migração `20261125000100_nomes_autores.sql` |
 | 24/11/2026 | Alertas conferidos a cada 15 min (cron-job.org + `/api/cron/alertas`); app preparado para uma 3ª pessoa (textos, teste do banco com 3, guia de cadastro) |

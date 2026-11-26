@@ -1,6 +1,6 @@
 # Manual do Usuário — Cripto Monitor
 
-> Última atualização: **24/11/2026**
+> Última atualização: **25/11/2026**
 
 ## O que é o app
 
@@ -112,6 +112,10 @@ A lista de especialistas é **de todos**: o que você cadastra, as outras pessoa
 3. Marque **Compartilhar com todos do app** se quiser que todo mundo veja (aparece 🔓 para você e "👥 de outra pessoa" para os outros). Sem marcar, só você vê (🔒).
 4. Toque em **Salvar anotação**. O app guarda junto o **preço da moeda naquele momento**, para depois você comparar.
 
+**Quanto andou desde a anotação:** cada anotação com "preço na hora" mostra também **▲ +12,00% desde a anotação** (verde se subiu, vermelho ▼ se caiu), comparando com o último preço guardado. Assim dá para ver se a dica acertou.
+
+**Quem escreveu:** nas anotações e especialistas dos outros aparece o nome da pessoa (ex.: "👥 de Carlos").
+
 **Ver por moeda:** use os botões de moeda no topo da página, ou toque em **📝 Anotações** no cartão da moeda, no painel.
 
 ## Alertas no Telegram
@@ -129,6 +133,8 @@ Toque em **Alertas**, no menu.
 3. Toque em **Criar alerta**.
 
 Quando o preço passar do valor, chega uma mensagem no Telegram, e o alerta vai para **Já disparados**. Ele não avisa de novo.
+
+**Reativar:** em **Já disparados**, toque em **↺ Reativar** para o alerta voltar para **Esperando**. Se o preço ainda estiver do lado do alvo, ele avisa de novo na próxima conferência (em até 15 minutos).
 
 **Bom saber:**
 - Os alertas são conferidos **a cada 15 minutos**, sozinhos, mesmo com o app fechado (e também quando alguém abre o app ou toca em **Atualizar agora**). Então o aviso chega, no máximo, uns 15 minutos depois de o preço passar do valor. Se o preço passar e voltar dentro desses 15 minutos, pode não avisar.
