@@ -54,3 +54,16 @@ test("trocar para 24h reordena e guarda a aba na URL (F2)", async ({ page }) => 
   await expect(aba(page, "24h")).toHaveAttribute("aria-selected", "true");
   conferirOrdemDecrescente(await valoresNaTela(page, "24h"));
 });
+
+test("setas do teclado trocam a aba do ranking (item 4)", async ({ page }) => {
+  await page.goto("/");
+  await aba(page, "4h").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(aba(page, "24h")).toHaveAttribute("aria-selected", "true");
+  await expect(aba(page, "24h")).toBeFocused();
+  await expect(page).toHaveURL(/[?&]janela=24h/);
+
+  await page.keyboard.press("Home");
+  await expect(aba(page, "4h")).toHaveAttribute("aria-selected", "true");
+  await expect(aba(page, "4h")).toBeFocused();
+});

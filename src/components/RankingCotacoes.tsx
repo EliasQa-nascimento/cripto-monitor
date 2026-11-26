@@ -27,6 +27,21 @@ export function RankingCotacoes({ cotacoes, avisos, historicos = {} }: Props) {
     window.history.replaceState(null, "", `?${p.toString()}`);
   }
 
+  /** Padrão de abas (item 4): setas trocam de aba, Home/End vão à primeira/última. */
+  function teclado(e: React.KeyboardEvent<HTMLButtonElement>) {
+    const i = JANELAS.indexOf(janela);
+    const destino =
+      e.key === "ArrowRight" ? (i + 1) % JANELAS.length
+      : e.key === "ArrowLeft" ? (i - 1 + JANELAS.length) % JANELAS.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? JANELAS.length - 1
+      : null;
+    if (destino === null) return;
+    e.preventDefault();
+    escolher(JANELAS[destino]);
+    document.getElementById(`aba-${JANELAS[destino]}`)?.focus();
+  }
+
   return (
     <section className="card-3d mt-4 overflow-hidden" aria-labelledby="titulo-ranking">
       <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-[var(--borda)] px-3 sm:px-4">
@@ -42,8 +57,10 @@ export function RankingCotacoes({ cotacoes, avisos, historicos = {} }: Props) {
               id={`aba-${j}`}
               aria-selected={j === janela}
               aria-controls="lista-ranking"
+              tabIndex={j === janela ? 0 : -1}
               className="aba-texto"
               onClick={() => escolher(j)}
+              onKeyDown={teclado}
             >
               {j}
             </button>
